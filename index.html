@@ -1,1068 +1,347 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Electrical Career Desk — Kundan (Diploma EE)</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-  <style>
-    body {
-      background-color: #f3f7fc;
-      color: #0f172a;
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    }
-    .ring-progress {
-      transition: stroke-dashoffset 0.35s ease;
-    }
-  </style>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Electrical Career Desk — Kundan Kumar</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#f3f7fc;color:#0f172a;font-family:system-ui,-apple-system,sans-serif;padding-bottom:50px;line-height:1.45}
+header{background:#fff;border-bottom:2px solid #dbeafe;padding:12px;position:sticky;top:0;z-index:20;box-shadow:0 2px 10px rgba(30,64,175,.05)}
+.wrap{max-width:960px;margin:0 auto;padding:0 12px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.pleft{display:flex;align-items:center;gap:10px}
+.av{position:relative;width:54px;height:54px}
+.av img{width:54px;height:54px;border-radius:50%;object-fit:cover;border:2px solid #1d4ed8}
+.cam{position:absolute;bottom:-2px;right:-2px;background:#1d4ed8;color:#fff;border-radius:50%;width:20px;height:20px;display:flex;align-items:center;justify-content:center;font-size:10px;cursor:pointer}
+h1{font-size:16px;color:#1e3a8a;display:inline}
+.wlc{font-size:12.5px;font-weight:800;color:#2563eb;margin-top:1px}
+.sub{font-size:11.5px;color:#475569}
+.bdg-g{background:#eff6ff;color:#1d4ed8;border:1px solid #93c5fd;font-size:10.5px;padding:1px 7px;border-radius:10px;font-weight:700}
+.bdg-b{background:#f1f5f9;color:#1e40af;border:1px solid #cbd5e1;font-size:10.5px;padding:1px 7px;border-radius:10px;font-weight:700}
+.bdg-y{background:#fef3c7;color:#92400e;border:1px solid #fcd34d;font-size:10.5px;padding:2px 7px;border-radius:10px;font-weight:700;white-space:nowrap}
+.bdg-r{background:#fef2f2;color:#b91c1c;border:1px solid #fecaca;font-size:10.5px;padding:2px 7px;border-radius:10px;font-weight:700;white-space:nowrap}
+.btn{border:none;border-radius:7px;padding:7px 11px;font-size:12px;font-weight:700;cursor:pointer;text-decoration:none;display:inline-block}
+.b-br{background:#1d4ed8;color:#fff}.b-lt{background:#eff6ff;color:#1e3a8a;border:1px solid #bfdbfe}.b-gr{background:#2563eb;color:#fff}.b-rd{background:#fef2f2;color:#b91c1c;border:1px solid #fecaca}
+.cp-btn{background:#eff6ff;color:#1e3a8a;border:1px solid #bfdbfe;border-radius:4px;padding:1px 5px;font-size:10px;font-weight:700;cursor:pointer;margin-left:4px}
+
+.hdr-right{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+
+/* Category Bar + Right Side Last 3 Days Study Circles (Red Circle Spot) */
+.cat-strip{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px;padding-top:8px;border-top:1px solid #e2e8f0;flex-wrap:wrap}
+.tabs{display:flex;gap:6px;overflow-x:auto;flex:1;min-width:260px}
+.last3-box{display:flex;align-items:center;gap:8px;background:#f8fbff;border:1.5px solid #bfdbfe;border-radius:12px;padding:4px 10px;flex-shrink:0}
+.l3-title{font-size:10px;font-weight:800;color:#1e3a8a;line-height:1.15;text-transform:uppercase}
+.l3-item{display:flex;flex-direction:column;align-items:center;cursor:pointer;padding:1px 3px;border-radius:8px;transition:background .15s}
+.l3-item:hover{background:#dbeafe}
+.l3-ring{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:conic-gradient(#2563eb 0deg,#dbeafe 0deg)}
+.l3-in{width:28px;height:28px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;font-size:9.5px;font-weight:800;color:#1d4ed8;border:1px solid #dbeafe}
+.l3-lbl{font-size:9px;font-weight:700;color:#475569;margin-top:2px}
+
+.tabs-row2{display:flex;gap:6px;overflow-x:auto;margin-top:8px;padding-top:6px;border-top:1px dashed #cbd5e1}
+.tab{background:#f8fafc;color:#334155;border:1px solid #cbd5e1;padding:6px 10px;border-radius:7px;font-size:11.5px;font-weight:700;cursor:pointer;white-space:nowrap}
+.tab.act{background:#1d4ed8;color:#fff;border-color:#1d4ed8}
+.tab.tl{background:#eff6ff;color:#1e3a8a;border-color:#93c5fd;flex:1;text-align:center}
+.tab.tl.act{background:#2563eb;color:#fff;border-color:#2563eb}
+.fbox{background:#fff;border:1px solid #cbd5e1;border-radius:10px;padding:10px;margin:12px 0;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+select,input[type=text],input[type=number],input[type=date],input[type=month],input[type=email],input[type=password],input[type=url]{background:#f8fbff;color:#0f172a;border:1px solid #93c5fd;border-radius:6px;padding:6px 8px;font-size:12px}
+.card{background:#fff;border:1px solid #cbd5e1;border-left:5px solid #1d4ed8;border-radius:12px;padding:14px;margin-bottom:12px;box-shadow:0 2px 8px rgba(29,78,216,.05)}
+.jtop{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;flex-wrap:wrap}
+.jtit{font-size:15px;font-weight:800;color:#0f172a}
+.hl{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px;background:#eff6ff;border:1px solid #bfdbfe;border-radius:8px;padding:8px 10px;margin:8px 0;font-size:12.5px;font-weight:800;align-items:center}
+.dt-hl{background:#fef2f2;border:1.5px solid #dc2626;color:#991b1b;padding:5px 9px;border-radius:6px;font-size:13px;font-weight:900;display:inline-block}
+.dg{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:5px 14px;font-size:12px;color:#334155}
+.lbl{color:#1d4ed8;font-weight:700}
+.lrow{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;padding-top:8px;border-top:1px solid #e2e8f0}
+.emp{background:#fff;border:1px dashed #93c5fd;border-radius:10px;padding:16px;font-size:13px;color:#475569;text-align:center}
+.hid{display:none!important}
+.exw{overflow-x:auto;background:#fff;border:1px solid #bfdbfe;border-radius:9px;margin-top:10px}
+table{width:100%;border-collapse:collapse;font-size:12px;min-width:650px}
+th{background:#1d4ed8;color:#fff;text-align:left;padding:8px;border:1px solid #1e40af;white-space:nowrap}
+td{padding:8px;border:1px solid #dbeafe}
+tr:nth-child(even){background:#f8fbff}
+tr.done{background:#eff6ff!important}
+tr.abs{background:#fef2f2!important}
+.pbar{width:100%;height:8px;background:#dbeafe;border-radius:5px;overflow:hidden;margin-top:4px}
+.pfill{height:100%;background:#2563eb}
+.chk{width:19px;height:19px;accent-color:#1d4ed8;cursor:pointer}
+.mod{position:fixed;inset:0;background:rgba(15,23,42,.6);display:flex;align-items:center;justify-content:center;padding:14px;z-index:50}
+.mbox{background:#fff;border:1px solid #bfdbfe;border-radius:12px;padding:16px;width:100%;max-width:440px;display:flex;flex-direction:column;gap:8px}
+
+/* Study 24-Hour Circle & Side Layout */
+.st-grid{display:grid;grid-template-columns:1fr 220px;gap:12px;align-items:center}
+@media(max-width:640px){.st-grid{grid-template-columns:1fr}}
+.ring-box{display:flex;flex-direction:column;align-items:center;justify-content:center;background:#f8fbff;border:1px solid #bfdbfe;border-radius:12px;padding:12px}
+.ring{width:132px;height:132px;border-radius:50%;display:flex;align-items:center;justify-content:center;position:relative;background:conic-gradient(#2563eb 0deg,#dbeafe 0deg);box-shadow:inset 0 2px 6px rgba(29,78,216,.08)}
+.ring-in{width:98px;height:98px;border-radius:50%;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;border:1px solid #bfdbfe}
+.stat-pills{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+
+#authGate{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:16px;background:radial-gradient(circle at top,#dbeafe,#f8fbff 75%)}
+.lcard{background:#fff;border:1px solid #bfdbfe;border-top:5px solid #1d4ed8;border-radius:14px;padding:24px 20px;width:100%;max-width:380px;box-shadow:0 10px 30px rgba(29,78,216,.12)}
+.lcard h2{font-size:18px;color:#1e3a8a;margin-bottom:4px}
+.lcard p{font-size:12px;color:#475569;margin-bottom:16px}
+.lfield{margin-bottom:12px}
+.lfield label{display:block;font-size:11.5px;font-weight:700;color:#1e40af;margin-bottom:4px}
+.lfield input{width:100%;padding:9px 10px;font-size:13px}
+#authErr{color:#b91c1c;font-size:12px;font-weight:700;margin-top:8px;min-height:16px}
+</style>
 </head>
-<body class="min-h-screen bg-[#f3f7fc] text-slate-900">
+<body>
+<div id="authGate"><div class="lcard"><h2>🔒 Electrical Career Desk</h2><p>Welcome, Kundan Kumar • Diploma Electrical Portal</p><form id="loginForm"><div class="lfield"><label>User ID (Email)</label><input type="email" id="lEmail" value="kk9117525181@gmail.com" placeholder="Enter your registered email" required></div><div class="lfield"><label>Password</label><input type="password" id="lPass" placeholder="Enter password" required></div><button type="submit" id="lBtn" class="btn b-br" style="width:100%;padding:10px;font-size:13px">Unlock Career Desk</button><div id="authErr"></div></form></div></div>
 
-  <!-- LOGIN SCREEN -->
-  <div id="loginBox" class="min-h-screen flex items-center justify-center p-4 bg-gradient-to-br from-blue-50 via-white to-sky-100">
-    <div class="w-full max-w-md bg-white border border-blue-200 rounded-2xl p-8 shadow-lg shadow-blue-900/5">
-      <div class="flex items-center gap-3.5 mb-6">
-        <div class="w-12 h-12 rounded-full bg-blue-600 text-white flex items-center justify-center font-bold text-lg shadow-sm">
-          EE
-        </div>
-        <div>
-          <h1 class="text-xl font-bold text-slate-900">Electrical Career Desk</h1>
-          <p class="text-xs text-blue-700 font-medium">Kundan Kumar • Diploma Electrical Engineering</p>
-        </div>
-      </div>
-
-      <div class="space-y-4">
-        <div>
-          <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1">Email ID</label>
-          <input id="emailInput" type="email" value="kk9117525181@gmail.com"
-            class="w-full px-3.5 py-2.5 rounded-xl bg-blue-50/50 border border-blue-200 text-slate-900 text-sm focus:outline-none focus:border-blue-600 focus:bg-white" />
-        </div>
-        <div>
-          <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1">Password</label>
-          <input id="passwordInput" type="password" placeholder="Enter password"
-            class="w-full px-3.5 py-2.5 rounded-xl bg-blue-50/50 border border-blue-200 text-slate-900 text-sm focus:outline-none focus:border-blue-600 focus:bg-white" />
-        </div>
-        <p id="loginError" class="text-xs text-red-600 font-medium hidden"></p>
-        <button id="loginBtn" onclick="loginUser()"
-          class="w-full py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm transition shadow-sm">
-          Login to Desk
-        </button>
-      </div>
+<div id="mainApp" class="hid">
+<header><div class="wrap">
+<div class="top">
+  <div class="pleft"><div class="av"><img id="pImg" src="https://ui-avatars.com/api/?name=KK&background=1d4ed8&color=fff&size=128"><label for="pIn" class="cam">📷</label><input type="file" id="pIn" accept="image/*" class="hid"></div>
+    <div>
+      <div><h1 id="uName">Electrical Career Desk</h1> <button onclick="editProf()" class="btn b-lt" style="padding:2px 7px;font-size:11px">Edit</button></div>
+      <div id="uWelcome" class="wlc">Welcome, Kundan Kumar</div>
+      <div id="uSub" class="sub">Diploma Electrical Engineering • 2024 Pass-Out • JE / Technician Aspirant</div>
+      <div style="margin-top:3px"><span class="bdg-g">100% Official Portals Only</span> <span id="syncBdg" class="bdg-b">Syncing...</span> <span id="cloudBdg" class="bdg-b">☁️ Cloud</span></div>
     </div>
   </div>
+  <div class="hdr-right">
+    <div style="display:flex;gap:6px;flex-wrap:wrap"><button onclick="openMod()" class="btn b-br">+ Add Job</button><button onclick="openMainDrive()" class="btn b-gr">📁 Drive</button><button onclick="syncJson(true)" class="btn b-lt">🔄 Sync</button><button onclick="expBk()" class="btn b-lt">Backup</button><button onclick="doLogout()" class="btn b-rd">Logout</button></div>
+  </div>
+</div>
 
-  <!-- MAIN PORTAL -->
-  <div id="appBox" class="hidden min-h-screen flex flex-col">
-    <!-- Top Header & Action Bar -->
-    <header class="bg-white border-b border-blue-200/80">
-      <div class="max-w-6xl mx-auto px-4 py-4 space-y-4">
-        <div class="flex flex-wrap items-start justify-between gap-4">
-          <div class="flex items-start gap-3.5">
-            <div class="w-12 h-12 rounded-full bg-blue-600 text-white flex items-center justify-center font-bold text-base shrink-0 shadow-sm">
-              KD
-            </div>
-            <div>
-              <div class="flex flex-wrap items-center gap-2">
-                <h1 class="text-xl font-bold text-slate-900">Electrical Career Desk</h1>
-                <span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-blue-50 text-blue-700 border border-blue-200">Diploma EE</span>
-              </div>
-              <p class="text-sm font-medium text-slate-700 mt-0.5">Welcome, Kundan Kumar</p>
-              <p class="text-xs text-slate-500">Diploma Electrical Engineering • JE / Technician Aspirant</p>
-              <div class="flex flex-wrap items-center gap-2 mt-2">
-                <span class="text-[11px] font-medium px-2.5 py-0.5 rounded bg-blue-50 text-blue-700 border border-blue-200">100% Official Portals Only</span>
-                <span id="syncStatusBadge" class="text-[11px] font-medium px-2.5 py-0.5 rounded bg-slate-100 text-slate-600 border border-slate-200">Synced: 10 Dec 2026</span>
-                <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded bg-blue-600 text-white">Cloud Saved • Blue &amp; White</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="flex flex-wrap items-center gap-2 text-xs font-semibold">
-            <button onclick="openAddJobModal()" class="px-3.5 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white shadow-sm">+ Add Job</button>
-            <button onclick="switchTab('docs')" class="px-3.5 py-2 rounded-lg bg-blue-50 hover:bg-blue-100 text-blue-800 border border-blue-200">Drive</button>
-            <button onclick="loadJobs(true)" class="px-3.5 py-2 rounded-lg bg-white hover:bg-blue-50 text-blue-700 border border-blue-200">Sync</button>
-            <button onclick="exportAllBackup()" class="px-3.5 py-2 rounded-lg bg-white hover:bg-blue-50 text-slate-700 border border-blue-200">Backup</button>
-            <button onclick="logoutUser()" class="px-3.5 py-2 rounded-lg bg-white hover:bg-red-50 text-red-600 border border-red-200">Logout</button>
-          </div>
-        </div>
-
-        <!-- Category Filter Pills (Diploma JE / Technician Focus — No GATE) -->
-        <div class="flex flex-wrap items-center gap-2 pt-1">
-          <button onclick="setCategory('ALL')" id="cat-ALL" class="cat-pill px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-blue-600 text-white shadow-sm">All Jobs</button>
-          <button onclick="setCategory('PSU DIRECT')" id="cat-PSU DIRECT" class="cat-pill px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-700 border border-blue-200 hover:bg-blue-50">1. PSU (Direct)</button>
-          <button onclick="setCategory('STATE')" id="cat-STATE" class="cat-pill px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-700 border border-blue-200 hover:bg-blue-50">2. State JE / Discom</button>
-          <button onclick="setCategory('RAILWAY')" id="cat-RAILWAY" class="cat-pill px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-700 border border-blue-200 hover:bg-blue-50">3. Railway / JE</button>
-          <button onclick="setCategory('CENTRAL')" id="cat-CENTRAL" class="cat-pill px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-700 border border-blue-200 hover:bg-blue-50">4. SSC &amp; Central JE</button>
-          <button onclick="setCategory('PRIVATE')" id="cat-PRIVATE" class="cat-pill px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-700 border border-blue-200 hover:bg-blue-50">5. Private / Core</button>
-        </div>
-
-        <!-- Main Feature Tabs -->
-        <div class="grid grid-cols-2 sm:grid-cols-5 gap-2">
-          <button onclick="switchTab('study')" id="tab-study" class="nav-subtab py-2 px-3 rounded-xl bg-white hover:bg-blue-50 text-slate-800 border border-blue-200 text-xs font-semibold">
-            Study Tracker
-          </button>
-          <button onclick="switchTab('jobs')" id="tab-jobs" class="nav-subtab py-2 px-3 rounded-xl bg-blue-50 text-blue-800 border border-blue-300 text-xs font-semibold">
-            JE Vacancies
-          </button>
-          <button onclick="switchTab('docs')" id="tab-docs" class="nav-subtab py-2 px-3 rounded-xl bg-white hover:bg-blue-50 text-slate-800 border border-blue-200 text-xs font-semibold">
-            Docs &amp; Drive
-          </button>
-          <button onclick="switchTab('syllabus')" id="tab-syllabus" class="nav-subtab py-2 px-3 rounded-xl bg-white hover:bg-blue-50 text-slate-800 border border-blue-200 text-xs font-semibold">
-            EE Syllabus
-          </button>
-          <button onclick="switchTab('marks')" id="tab-marks" class="nav-subtab col-span-2 sm:col-span-1 py-2 px-3 rounded-xl bg-white hover:bg-blue-50 text-slate-800 border border-blue-200 text-xs font-semibold">
-            Exam Marks
-          </button>
-        </div>
-      </div>
-    </header>
-
-    <main class="max-w-6xl w-full mx-auto px-4 py-5 flex-1 space-y-5">
-
-      <!-- TAB 1: JE VACANCIES -->
-      <section id="section-jobs" class="space-y-4">
-        <div class="flex flex-wrap items-center justify-between gap-3">
-          <div class="flex items-center gap-2.5">
-            <label for="stateFilter" class="text-xs font-semibold text-slate-600">State Filter:</label>
-            <select id="stateFilter" onchange="renderJobs()"
-              class="px-3 py-1.5 rounded-lg bg-white border border-blue-200 text-xs font-semibold text-slate-800 focus:outline-none focus:border-blue-600">
-              <option value="ALL">All India / State Power</option>
-              <option value="BIHAR">Bihar</option>
-              <option value="WEST BENGAL">West Bengal</option>
-              <option value="RAJASTHAN">Rajasthan</option>
-              <option value="JHARKHAND">Jharkhand</option>
-              <option value="UTTAR PRADESH">Uttar Pradesh</option>
-            </select>
-          </div>
-          <p id="vacancyCountText" class="text-xs font-semibold text-slate-600">Showing Official Vacancies</p>
-        </div>
-
-        <div id="jobsList" class="space-y-4"></div>
-      </section>
-
-      <!-- TAB 2: DAILY & MONTHLY STUDY LOG (1-31 TABLE + RING) -->
-      <section id="section-study" class="hidden space-y-4">
-        <div class="bg-white border border-blue-200 rounded-2xl p-5 shadow-sm">
-          <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
-            <h2 class="text-base font-bold text-slate-900">Daily &amp; Monthly Study Log</h2>
-            <div class="flex items-center gap-2 text-xs font-semibold">
-              <span class="text-slate-600">Month/Year:</span>
-              <input id="studyMonthInput" type="month" value="2026-12" onchange="renderStudyMonth()"
-                class="px-3 py-1.5 rounded-lg bg-blue-50/60 border border-blue-200 text-slate-800" />
-            </div>
-          </div>
-
-          <div class="grid grid-cols-1 lg:grid-cols-4 gap-4 items-center">
-            <div class="lg:col-span-3 space-y-3">
-              <div class="grid grid-cols-1 sm:grid-cols-4 gap-2.5">
-                <input id="studyDateInput" type="date" value="2026-12-10"
-                  class="px-3 py-2 rounded-xl bg-blue-50/50 border border-blue-200 text-xs font-medium" />
-                <input id="studyHoursInput" type="number" step="0.5" min="0" max="24" placeholder="Hours (e.g. 5)"
-                  class="px-3 py-2 rounded-xl bg-blue-50/50 border border-blue-200 text-xs font-medium" />
-                <select id="studyStatusInput"
-                  class="px-3 py-2 rounded-xl bg-blue-50/50 border border-blue-200 text-xs font-medium">
-                  <option value="Present (Padhai Hui)">Present (Padhai Hui)</option>
-                  <option value="Absent">Absent</option>
-                </select>
-                <input id="studyTopicInput" type="text" placeholder="Kya Padha? (Subject / Topic)"
-                  class="px-3 py-2 rounded-xl bg-blue-50/50 border border-blue-200 text-xs font-medium" />
-              </div>
-
-              <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
-                <div class="flex flex-wrap items-center gap-2">
-                  <button onclick="saveDayStudyRecord()" class="px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold shadow-sm">
-                    Save Day Record
-                  </button>
-                  <button onclick="downloadStudyCSV()" class="px-3.5 py-2 rounded-lg bg-blue-50 hover:bg-blue-100 text-blue-800 border border-blue-200 text-xs font-semibold">
-                    Download Month CSV
-                  </button>
-                </div>
-
-                <div class="flex flex-wrap items-center gap-2 text-xs font-semibold">
-                  <span id="presentDaysBadge" class="px-2.5 py-1 rounded-lg bg-blue-50 text-blue-800 border border-blue-200">Present: 0 Days</span>
-                  <span id="absentDaysBadge" class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 border border-slate-200">Absent: 0 Days</span>
-                  <span id="monthlyTotalBadge" class="px-2.5 py-1 rounded-lg bg-blue-600 text-white">Monthly Total: 0.0 Hours</span>
-                </div>
-              </div>
-            </div>
-
-            <!-- 24h Ring Summary -->
-            <div class="bg-blue-50/50 border border-blue-200 rounded-2xl p-4 flex flex-col items-center justify-center text-center">
-              <div class="relative w-24 h-24 flex items-center justify-center">
-                <svg class="w-24 h-24 -rotate-90" viewBox="0 0 96 96">
-                  <circle cx="48" cy="48" r="38" stroke="#dbeafe" stroke-width="9" fill="none" />
-                  <circle id="study24Ring" cx="48" cy="48" r="38" stroke="#2563eb" stroke-width="9" fill="none"
-                    stroke-linecap="round" stroke-dasharray="239" stroke-dashoffset="239" class="ring-progress" />
-                </svg>
-                <div class="absolute inset-0 flex flex-col items-center justify-center">
-                  <span id="ringHoursLabel" class="text-sm font-bold text-slate-900">0/24h</span>
-                  <span id="ringDateLabel" class="text-[10px] text-slate-500">2026-12-10</span>
-                </div>
-              </div>
-              <p id="ringPctText" class="text-xs font-semibold text-blue-800 mt-2">0% of 24 Hours</p>
-            </div>
-          </div>
-        </div>
-
-        <!-- Date 1-31 Table -->
-        <div class="bg-white border border-blue-200 rounded-2xl overflow-hidden shadow-sm">
-          <div class="overflow-x-auto">
-            <table class="w-full text-left border-collapse text-xs">
-              <thead>
-                <tr class="bg-blue-700 text-white">
-                  <th class="py-3 px-4 font-semibold">Date (1-31)</th>
-                  <th class="py-3 px-3 font-semibold">Day</th>
-                  <th class="py-3 px-3 font-semibold">Status</th>
-                  <th class="py-3 px-3 font-semibold">Study Hours</th>
-                  <th class="py-3 px-4 font-semibold">Kya Padha (Topics / Notes)</th>
-                  <th class="py-3 px-4 font-semibold text-right">Quick Edit</th>
-                </tr>
-              </thead>
-              <tbody id="studyMonthTableBody" class="divide-y divide-blue-100"></tbody>
-            </table>
-          </div>
-        </div>
-      </section>
-
-      <!-- TAB 3: DOCS & DRIVE -->
-      <section id="section-docs" class="hidden space-y-4">
-        <div class="bg-white border border-blue-200 rounded-2xl p-5 shadow-sm space-y-2">
-          <div class="flex items-center justify-between">
-            <h2 class="text-sm font-bold text-slate-900">Main Google Drive Folder Link (15 GB Free Storage)</h2>
-            <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded bg-blue-50 text-blue-700 border border-blue-200">Cloud Synced</span>
-          </div>
-          <div class="flex flex-col sm:flex-row gap-2.5 pt-1">
-            <input id="driveFolderInput" type="url" placeholder="https://drive.google.com/drive/folders/..."
-              class="flex-1 px-3.5 py-2 rounded-xl bg-blue-50/50 border border-blue-200 text-xs font-medium" />
-            <button onclick="saveDriveFolderLink()" class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold">
-              Save Folder Link
-            </button>
-            <button onclick="openDriveFolder()" class="px-4 py-2 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-800 border border-blue-200 text-xs font-semibold">
-              Open Drive ↗
-            </button>
-          </div>
-        </div>
-
-        <div class="bg-white border border-blue-200 rounded-2xl p-5 shadow-sm space-y-3">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <h3 class="text-sm font-bold text-slate-900">Add Serial-Wise Document Details (1-Tap Copy for Forms)</h3>
-            <button onclick="downloadDocsCSV()" class="px-3.5 py-1.5 rounded-lg bg-blue-50 hover:bg-blue-100 text-blue-800 border border-blue-200 text-xs font-semibold">
-              Download CSV
-            </button>
-          </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5">
-            <input id="docNameInput" type="text" placeholder="Doc Name (e.g. Diploma EE)"
-              class="px-3 py-2 rounded-xl bg-blue-50/50 border border-blue-200 text-xs" />
-            <input id="docCertInput" type="text" placeholder="Certificate / Roll No. *"
-              class="px-3 py-2 rounded-xl bg-blue-50/50 border border-blue-200 text-xs" />
-            <input id="docDobInput" type="text" placeholder="DOB (DD/MM/YYYY)"
-              class="px-3 py-2 rounded-xl bg-blue-50/50 border border-blue-200 text-xs" />
-            <input id="docPassInput" type="text" placeholder="Passing Date / Year"
-              class="px-3 py-2 rounded-xl bg-blue-50/50 border border-blue-200 text-xs" />
-            <input id="docPercInput" type="text" placeholder="Percentage / CGPA"
-              class="px-3 py-2 rounded-xl bg-blue-50/50 border border-blue-200 text-xs" />
-          </div>
-          <div class="flex flex-col sm:flex-row gap-2.5">
-            <input id="docLinkInput" type="url" placeholder="Drive File Link (Optional)"
-              class="flex-1 px-3 py-2 rounded-xl bg-blue-50/50 border border-blue-200 text-xs" />
-            <button onclick="addDocumentRow()" class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold">
-              + Add Document Row
-            </button>
-          </div>
-        </div>
-
-        <div class="bg-white border border-blue-200 rounded-2xl overflow-hidden shadow-sm">
-          <div class="overflow-x-auto">
-            <table class="w-full text-left border-collapse text-xs">
-              <thead>
-                <tr class="bg-blue-700 text-white">
-                  <th class="py-3 px-3 font-semibold">Sr.</th>
-                  <th class="py-3 px-3 font-semibold">Document</th>
-                  <th class="py-3 px-3 font-semibold">Certificate / Roll No.</th>
-                  <th class="py-3 px-3 font-semibold">Date of Birth</th>
-                  <th class="py-3 px-3 font-semibold">Passing Date</th>
-                  <th class="py-3 px-3 font-semibold">%/CGPA</th>
-                  <th class="py-3 px-3 font-semibold">Drive PDF</th>
-                  <th class="py-3 px-3 font-semibold text-right">Action</th>
-                </tr>
-              </thead>
-              <tbody id="docsTableBody" class="divide-y divide-blue-100"></tbody>
-            </table>
-          </div>
-        </div>
-      </section>
-
-      <!-- TAB 4: ELECTRICAL SYLLABUS CHART -->
-      <section id="section-syllabus" class="hidden space-y-4">
-        <div class="bg-white border border-blue-200 rounded-2xl overflow-hidden shadow-sm">
-          <div class="px-5 py-4 border-b border-blue-100 flex items-center justify-between">
-            <h2 class="text-base font-bold text-slate-900">Diploma Electrical Syllabus Chart</h2>
-            <span id="overallSyllabusBadge" class="text-xs font-bold px-3 py-1 rounded-full bg-blue-50 text-blue-800 border border-blue-200">Overall: 0%</span>
-          </div>
-
-          <div class="overflow-x-auto">
-            <table class="w-full text-left border-collapse text-xs">
-              <thead>
-                <tr class="bg-blue-700 text-white">
-                  <th class="py-3 px-4 font-semibold">Subject</th>
-                  <th class="py-3 px-4 font-semibold">Progress (%)</th>
-                  <th class="py-3 px-4 font-semibold">Revision</th>
-                  <th class="py-3 px-4 font-semibold text-center">Done (✓)</th>
-                </tr>
-              </thead>
-              <tbody id="syllabusTableBody" class="divide-y divide-blue-100"></tbody>
-            </table>
-          </div>
-        </div>
-      </section>
-
-      <!-- TAB 5: EXAM MARKS, ADMIT CARD & HISTORY -->
-      <section id="section-marks" class="hidden space-y-4">
-        <div class="bg-white border border-blue-200 rounded-2xl p-5 shadow-sm space-y-3">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <div>
-              <h2 class="text-base font-bold text-slate-900">Exam Marks, Admit Card &amp; History</h2>
-              <p class="text-xs text-slate-500">Agar result abhi aaya hai toh Marks aur Total khaali chhod kar + Add daba dein (Status automatic Pending save hoga).</p>
-            </div>
-            <button onclick="downloadMarksCSV()" class="px-3.5 py-1.5 rounded-lg bg-blue-50 hover:bg-blue-100 text-blue-800 border border-blue-200 text-xs font-semibold">
-              Download CSV
-            </button>
-          </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-2.5">
-            <input id="examNameInput" type="text" placeholder="Exam Name *"
-              class="lg:col-span-2 px-3 py-2 rounded-xl bg-blue-50/50 border border-blue-200 text-xs" />
-            <input id="examDateInput" type="date"
-              class="px-3 py-2 rounded-xl bg-blue-50/50 border border-blue-200 text-xs" />
-            <input id="examAdmitLinkInput" type="url" placeholder="Admit Card Drive Link"
-              class="px-3 py-2 rounded-xl bg-blue-50/50 border border-blue-200 text-xs" />
-            <input id="examScoredInput" type="number" step="0.5" placeholder="Marks (Optional)"
-              class="px-3 py-2 rounded-xl bg-blue-50/50 border border-blue-200 text-xs" />
-            <input id="examTotalInput" type="number" step="0.5" placeholder="Total (Optional)"
-              class="px-3 py-2 rounded-xl bg-blue-50/50 border border-blue-200 text-xs" />
-          </div>
-
-          <div class="flex flex-wrap items-center gap-2.5">
-            <input id="examCutoffInput" type="text" placeholder="Cutoff (Optional)"
-              class="w-full sm:w-48 px-3 py-2 rounded-xl bg-blue-50/50 border border-blue-200 text-xs" />
-            <button onclick="addExamRow()" class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold shadow-sm">
-              + Add
-            </button>
-          </div>
-        </div>
-
-        <div class="bg-white border border-blue-200 rounded-2xl overflow-hidden shadow-sm">
-          <div class="overflow-x-auto">
-            <table class="w-full text-left border-collapse text-xs">
-              <thead>
-                <tr class="bg-blue-700 text-white">
-                  <th class="py-3 px-3 font-semibold">#</th>
-                  <th class="py-3 px-3 font-semibold">Exam</th>
-                  <th class="py-3 px-3 font-semibold">Date</th>
-                  <th class="py-3 px-3 font-semibold">Admit Card</th>
-                  <th class="py-3 px-3 font-semibold">Marks</th>
-                  <th class="py-3 px-3 font-semibold">Total</th>
-                  <th class="py-3 px-3 font-semibold">%/Status</th>
-                  <th class="py-3 px-3 font-semibold">Cutoff</th>
-                  <th class="py-3 px-3 font-semibold text-right">Action</th>
-                </tr>
-              </thead>
-              <tbody id="examTableBody" class="divide-y divide-blue-100"></tbody>
-            </table>
-          </div>
-        </div>
-      </section>
-
-    </main>
+<!-- Category Tabs + Right Side Last 3 Days Study Circles (Red Circle Spot) -->
+<div class="cat-strip">
+  <div class="tabs">
+    <button onclick="goTab('ALL')" id="t-ALL" class="tab act">All Jobs</button>
+    <button onclick="goTab('PSU-DIRECT')" id="t-PSU-DIRECT" class="tab">1. PSU (Direct)</button>
+    <button onclick="goTab('STATE')" id="t-STATE" class="tab">2. State JE / Discom</button>
+    <button onclick="goTab('RAILWAY')" id="t-RAILWAY" class="tab">3. Railway / JE</button>
+    <button onclick="goTab('SSC')" id="t-SSC" class="tab">4. SSC &amp; Central JE</button>
+    <button onclick="goTab('PRIVATE')" id="t-PRIVATE" class="tab">5. Private / Core</button>
   </div>
 
-  <!-- ADD JOB MODAL -->
-  <div id="addJobModal" class="hidden fixed inset-0 z-30 bg-slate-900/40 flex items-center justify-center p-4">
-    <div class="w-full max-w-lg bg-white border border-blue-200 rounded-2xl p-6 space-y-3 shadow-xl">
-      <div class="flex items-center justify-between">
-        <h3 class="text-base font-bold text-slate-900">Add Diploma Electrical JE / Technician Vacancy</h3>
-        <button onclick="closeAddJobModal()" class="text-xs font-semibold text-slate-500 hover:text-slate-800">Close</button>
-      </div>
-      <input id="newJobTitle" type="text" placeholder="Title (e.g. WBSETCL JE Electrical 2026)"
-        class="w-full px-3.5 py-2 rounded-xl bg-blue-50/50 border border-blue-200 text-sm" />
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-        <select id="newJobCat" class="px-3.5 py-2 rounded-xl bg-blue-50/50 border border-blue-200 text-sm">
-          <option value="PSU DIRECT">PSU DIRECT</option>
-          <option value="STATE">STATE</option>
-          <option value="RAILWAY">RAILWAY</option>
-          <option value="CENTRAL">CENTRAL</option>
-          <option value="PRIVATE">PRIVATE</option>
-        </select>
-        <input id="newJobClosing" type="text" placeholder="Status / Closing Date"
-          class="px-3.5 py-2 rounded-xl bg-blue-50/50 border border-blue-200 text-sm" />
-      </div>
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-        <input id="newJobPosts" type="text" placeholder="No. of Posts (e.g. 202 JE Posts)"
-          class="px-3.5 py-2 rounded-xl bg-blue-50/50 border border-blue-200 text-sm" />
-        <input id="newJobLocation" type="text" placeholder="Location (e.g. All India / State Power)"
-          class="px-3.5 py-2 rounded-xl bg-blue-50/50 border border-blue-200 text-sm" />
-      </div>
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-        <input id="newJobSalary" type="text" placeholder="Salary (e.g. Official JE Pay Scale)"
-          class="px-3.5 py-2 rounded-xl bg-blue-50/50 border border-blue-200 text-sm" />
-        <input id="newJobEligibility" type="text" placeholder="Eligibility (e.g. Diploma in Electrical Engineering)"
-          class="px-3.5 py-2 rounded-xl bg-blue-50/50 border border-blue-200 text-sm" />
-      </div>
-      <input id="newJobLink" type="url" placeholder="Official Link (https://...)"
-        class="w-full px-3.5 py-2 rounded-xl bg-blue-50/50 border border-blue-200 text-sm" />
-      <div class="flex justify-end gap-2 pt-2">
-        <button onclick="closeAddJobModal()" class="px-4 py-2 rounded-xl border border-slate-200 text-xs font-semibold text-slate-600">Cancel</button>
-        <button onclick="saveNewJob()" class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold">Save Job</button>
-      </div>
+  <!-- LAST 3 DAYS STUDY CIRCLES -->
+  <div class="last3-box" title="Pichhle 3 Din Ki Padhai (Tap karke edit karein)">
+    <div class="l3-title">Last 3<br>Days</div>
+    <div class="l3-item" onclick="openStudyForOffset(-2)">
+      <div class="l3-ring" id="l3Ring0"><div class="l3-in" id="l3Hrs0">0h</div></div>
+      <span class="l3-lbl" id="l3Lbl0">-</span>
+    </div>
+    <div class="l3-item" onclick="openStudyForOffset(-1)">
+      <div class="l3-ring" id="l3Ring1"><div class="l3-in" id="l3Hrs1">0h</div></div>
+      <span class="l3-lbl" id="l3Lbl1">Kal</span>
+    </div>
+    <div class="l3-item" onclick="openStudyForOffset(0)">
+      <div class="l3-ring" id="l3Ring2"><div class="l3-in" id="l3Hrs2">0h</div></div>
+      <span class="l3-lbl" id="l3Lbl2">Aaj</span>
     </div>
   </div>
+</div>
 
-  <script>
-    const firebaseConfig = {
-      apiKey: "AIzaSyDFzPHcKBppHtDwUD3T9XOx_V5vZPJLge8",
-      authDomain: "mech-career-desk.firebaseapp.com",
-      projectId: "mech-career-desk",
-      storageBucket: "mech-career-desk.firebasestorage.app",
-      messagingSenderId: "661585389759",
-      appId: "1:661585389759:web:a14d56f017713ca8c97e0a"
-    };
+<div class="tabs-row2"><button onclick="goTab('STUDY')" id="t-STUDY" class="tab tl">📅 Study Tracker</button><button onclick="goTab('DOCS')" id="t-DOCS" class="tab tl">📋 Docs &amp; Drive</button><button onclick="goTab('SYLLABUS')" id="t-SYLLABUS" class="tab tl">📚 Syllabus</button><button onclick="goTab('EXAMS')" id="t-EXAMS" class="tab tl">📊 Exam Marks</button></div>
+</div></header>
 
-    firebase.initializeApp(firebaseConfig);
-    const auth = firebase.auth();
-    const db = firebase.firestore();
-    let currentUser = null;
-    let allJobs = [];
-    let activeCategory = "ALL";
-    let activeCollection = "electrical_jobs";
+<main class="wrap">
+<section id="s-jobs"><div class="fbox"><div><strong style="font-size:12px;color:#1e3a8a">State Filter: </strong><select id="stF" onchange="renderAllJobs()"><option value="ALL">All India (Priority First)</option><option value="PRIO">Bihar, Jharkhand, UP, WB &amp; Rajasthan</option></select></div><div id="tabLbl" style="font-size:12px;color:#1d4ed8;font-weight:800">Showing: All Vacancies</div></div><div id="jobsList"></div></section>
 
-    const diplomaElectricalJobs = [
-      {
-        title: "IOCL JE (Fake) Recruitment 2026 Circulated On Social Media, Check Latest Update",
-        category: "PSU DIRECT",
-        posts: "Official Alert / Diploma JE Update",
-        closingDate: "Latest Update",
-        location: "All India / State Power",
-        salary: "Official JE Pay Scale",
-        eligibility: "Diploma in Electrical Engineering (2024 Eligible)",
-        link: "https://iocl.com",
-        status: "Update"
-      },
-      {
-        title: "WBSETCL Recruitment 2026: Notification Out for 202 JE Posts; Apply Online Begins, Check Eligibility & Other Details",
-        category: "STATE",
-        posts: "202 JE Posts",
-        closingDate: "Check Official Notification",
-        location: "All India / State Power (West Bengal)",
-        salary: "Official JE Pay Scale",
-        eligibility: "Diploma in Electrical Engineering (2024 Eligible)",
-        link: "https://www.wbsetcl.in",
-        status: "New"
-      },
-      {
-        title: "RSSB JE Recruitment 2026: Apply Online for 874 Junior Engineer Posts",
-        category: "PSU DIRECT",
-        posts: "874 Junior Engineer Posts",
-        closingDate: "Check Official Portal",
-        location: "All India / State Power (Rajasthan)",
-        salary: "Official JE Pay Scale",
-        eligibility: "Diploma in Electrical Engineering (2024 Eligible)",
-        link: "https://rssb.rajasthan.gov.in",
-        status: "New"
-      },
-      {
-        title: "RSSB JE Recruitment 2026 Notification Out, Apply Online For 874 JE Posts",
-        category: "PSU DIRECT",
-        posts: "874 JE Posts",
-        closingDate: "Check Official Portal",
-        location: "All India / State Power (Rajasthan)",
-        salary: "Official JE Pay Scale",
-        eligibility: "Diploma in Electrical Engineering (2024 Eligible)",
-        link: "https://rssb.rajasthan.gov.in",
-        status: "New"
-      },
-      {
-        title: "RSSB JE Recruitment 2026 Out, Re Apply Online for 1,909 Vacancies",
-        category: "PSU DIRECT",
-        posts: "1,909 Vacancies",
-        closingDate: "Re-Apply Open",
-        location: "All India / State Power (Rajasthan)",
-        salary: "Official JE Pay Scale",
-        eligibility: "Diploma in Electrical Engineering (2024 Eligible)",
-        link: "https://rssb.rajasthan.gov.in",
-        status: "New"
-      },
-      {
-        title: "BTSC JE recruitment 2026: Registration deadline extended for 2,809 vacancies at btsc.bihar.gov.in; direct",
-        category: "PSU DIRECT",
-        posts: "2,809 Vacancies",
-        closingDate: "Deadline Extended",
-        location: "All India / State Power (Bihar)",
-        salary: "Official JE Pay Scale",
-        eligibility: "Diploma in Electrical Engineering (2024 Eligible)",
-        link: "https://btsc.bihar.gov.in",
-        status: "New"
-      }
-    ];
+<!-- DAILY & MONTHLY STUDY TRACKER + 24H BLUE CIRCLE -->
+<section id="s-study" class="hid" style="margin-top:14px">
+  <div class="card st-grid">
+    <div>
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:8px">
+        <strong>📅 Daily &amp; Monthly Study Log</strong>
+        <div><label style="font-size:11.5px;font-weight:700;color:#1e3a8a">Month/Year: </label><input type="month" id="stMonth" onchange="renStudy()"></div>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:6px">
+        <input type="date" id="stDate" onchange="syncRingForDate()">
+        <input type="number" id="stHrs" min="0" max="24" step="0.5" placeholder="Hours (e.g. 5)">
+        <select id="stStat"><option value="Present">✅ Present (Padhai Hui)</option><option value="Absent">❌ Absent (Nahi Padha)</option></select>
+        <input type="text" id="stTopic" placeholder="Kya Padha? (Subject / Topic)">
+      </div>
+      <div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap">
+        <button onclick="saveStudyEntry()" class="btn b-gr">Save Day Record</button>
+        <button onclick="dlStudyCSV()" class="btn b-lt">Download Month CSV</button>
+      </div>
+      <div class="stat-pills" id="stMonthSummary"></div>
+    </div>
+    <div class="ring-box">
+      <div class="ring" id="studyRing">
+        <div class="ring-in">
+          <strong style="font-size:16px;color:#1d4ed8" id="ringHrsText">0 / 24h</strong>
+          <span style="font-size:10px;color:#475569;font-weight:700" id="ringDateLbl">Today Study</span>
+        </div>
+      </div>
+      <div style="font-size:11px;color:#1e3a8a;font-weight:700;margin-top:6px" id="ringPctLbl">0% of 24 Hours</div>
+    </div>
+  </div>
+  <div class="exw"><table><thead><tr><th>Date (1–31)</th><th>Day</th><th>Status</th><th>Study Hours</th><th>Kya Padha (Topics / Notes)</th><th>Quick Edit</th></tr></thead><tbody id="studyTableBody"></tbody></table></div>
+</section>
 
-    const defaultSyllabusItems = [
-      { subject: "Basic Electrical & Network Theorems", progress: 65, revision: "1st Revision", done: false },
-      { subject: "AC Fundamentals & Magnetic Circuits", progress: 70, revision: "1st Revision", done: false },
-      { subject: "Transformers (Single & Three Phase)", progress: 75, revision: "2nd Revision", done: true },
-      { subject: "DC Machines & Synchronous Machines", progress: 55, revision: "1st Revision", done: false },
-      { subject: "Induction Motors & Fractional HP Motors", progress: 60, revision: "1st Revision", done: false },
-      { subject: "Power System: Generation, Transmission & Distribution", progress: 50, revision: "Pending", done: false },
-      { subject: "Switchgear, Protection & Earthing", progress: 45, revision: "Pending", done: false },
-      { subject: "Electrical Measurements, Estimation & Basic Electronics", progress: 55, revision: "1st Revision", done: false }
-    ];
+<section id="s-exams" class="hid" style="margin-top:14px"><div class="card"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;flex-wrap:wrap;gap:6px"><strong id="exFormTitle">📊 Exam Marks, Admit Card &amp; History</strong><button onclick="dlCSV()" class="btn b-lt">Download CSV</button></div><p style="font-size:11.5px;color:#475569;margin-bottom:8px">Agar result nahi aaya hai toh <b>Marks</b> aur <b>Total</b> khaali chhod kar <b>+ Add</b> daba dein (status automatic <b>⏳ Pending</b> save hoga).</p><input type="hidden" id="editExIdx" value=""><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:6px"><input type="text" id="exN" placeholder="Exam Name *"><input type="date" id="exD"><input type="url" id="exAdmit" placeholder="Admit Card Drive Link"><input type="number" id="exM" step="0.01" placeholder="Marks (Optional)"><input type="number" id="exT" step="0.01" placeholder="Total (Optional)"><input type="text" id="exC" placeholder="Cutoff (Optional)"></div><div style="display:flex;gap:6px;margin-top:8px"><button onclick="addEx()" class="btn b-gr" id="saveExBtn">+ Add</button><button onclick="cancelExEdit()" class="btn b-lt hid" id="cancelExBtn">Cancel</button></div></div><div class="exw"><table><thead><tr><th>#</th><th>Exam</th><th>Date</th><th>Admit Card</th><th>Marks</th><th>Total</th><th>% / Status</th><th>Cutoff</th><th>Action</th></tr></thead><tbody id="exBody"></tbody></table></div></section>
 
-    function loginUser() {
-      const email = document.getElementById("emailInput").value.trim();
-      const pass = document.getElementById("passwordInput").value;
-      const errEl = document.getElementById("loginError");
-      errEl.classList.add("hidden");
-      auth.signInWithEmailAndPassword(email, pass).catch(err => {
-        errEl.textContent = err.message;
-        errEl.classList.remove("hidden");
-      });
+<section id="s-syllabus" class="hid" style="margin-top:14px"><div class="card" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px"><div><strong>📚 Diploma Electrical Syllabus Chart</strong></div><span id="sylAvg" class="bdg-b" style="font-size:12.5px;padding:5px 10px">Overall: 0%</span></div><div class="exw"><table><thead><tr><th>Subject</th><th>Progress (%)</th><th>Revision</th><th style="text-align:center">Done (✓)</th></tr></thead><tbody id="sylBody"></tbody></table></div></section>
+
+<section id="s-docs" class="hid" style="margin-top:14px"><div class="card"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;flex-wrap:wrap;gap:6px"><strong>📁 Main Google Drive Folder Link (15 GB Free Storage)</strong><span class="bdg-g">Cloud Synced</span></div><div style="display:flex;gap:6px;flex-wrap:wrap"><input type="url" id="mainDriveInput" placeholder="Paste Google Drive Folder Link" style="flex:1;min-width:220px"><button onclick="saveMainDrive()" class="btn b-br">Save Folder Link</button><button onclick="openMainDrive()" class="btn b-gr">Open Drive ↗</button></div></div><div class="card"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;flex-wrap:wrap;gap:6px"><strong id="docFormHead">📋 Add Serial-Wise Document Details (1-Tap Copy for Forms)</strong><button onclick="dlDocCSV()" class="btn b-lt">Download CSV</button></div><input type="hidden" id="editDocIdx" value=""><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:6px"><input type="text" id="dName" placeholder="Doc Name (e.g. 10th / Diploma EE) *"><input type="text" id="dCert" placeholder="Certificate / Roll No. *"><input type="text" id="dDob" placeholder="DOB (DD/MM/YYYY)"><input type="text" id="dPass" placeholder="Passing Date / Year"><input type="text" id="dPct" placeholder="Percentage / CGPA"><input type="url" id="dLink" placeholder="Drive File Link (Optional)"></div><div style="display:flex;gap:6px;margin-top:8px"><button onclick="saveDocDetail()" class="btn b-gr" id="saveDocBtn">+ Add Document Row</button><button onclick="cancelDocEdit()" class="btn b-lt hid" id="cancelDocBtn">Cancel</button></div></div><div class="exw"><table><thead><tr><th>Sr.</th><th>Document</th><th>Certificate / Roll No.</th><th>Date of Birth</th><th>Passing Date</th><th>% / CGPA</th><th>Drive PDF</th><th>Action</th></tr></thead><tbody id="docTableBody"></tbody></table></div></section>
+</main>
+<div id="mod" class="mod hid"><div class="mbox"><div style="display:flex;justify-content:space-between"><strong>Add Official Vacancy</strong><button onclick="closeMod()" class="btn b-lt">✕</button></div><select id="fCat"><option value="PSU-DIRECT">1. PSU (Direct)</option><option value="STATE">2. State JE / Discom</option><option value="RAILWAY">3. Railway / JE</option><option value="SSC">4. SSC &amp; Central JE</option><option value="PRIVATE">5. Private / Core</option></select><input type="text" id="fTit" placeholder="Company &amp; Post Title *"><input type="text" id="fPst" placeholder="NO. OF POSTS *"><input type="text" id="fDt" placeholder="Closing Date *"><input type="text" id="fLoc" placeholder="Location *"><input type="text" id="fSal" placeholder="Salary"><input type="text" id="fUrl" placeholder="Official Career URL *"><button onclick="svJob()" class="btn b-br" style="width:100%;padding:10px">Save Vacancy</button></div></div>
+</div><script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import { getFirestore, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyDFzPHcKBppHtDwUD3T9XOx_V5vZPJLge8",
+  authDomain: "mech-career-desk.firebaseapp.com",
+  projectId: "mech-career-desk",
+  storageBucket: "mech-career-desk.firebasestorage.app",
+  messagingSenderId: "661585389759",
+  appId: "1:661585389759:web:a14d56f017713ca8c97e0a"
+};
+const app = initializeApp(firebaseConfig), auth = getAuth(app), db = getFirestore(app);
+let currentUser = null; var cur = "ALL";
+var baseJobs = [
+  {id:"wbsetcl-je-26",cat:"STATE",tit:"WBSETCL Recruitment 2026: Notification Out for 202 JE Posts (Electrical)",pst:"202 Junior Engineer Posts",dt:"Check Official Notice",loc:"West Bengal (State Power)",sal:"Official JE Pay Scale",qual:"Diploma in Electrical Engineering (2024 Eligible)",exp:"Fresher / Diploma EE",url:"https://www.wbsetcl.in",app:"https://www.wbsetcl.in"},
+  {id:"rssb-je-874-26",cat:"PSU-DIRECT",tit:"RSSB JE Recruitment 2026: Apply Online for 874 Junior Engineer Posts",pst:"874 Junior Engineer Posts",dt:"Check Official Portal",loc:"Rajasthan / All India",sal:"Official JE Pay Scale",qual:"Diploma in Electrical Engineering (2024 Eligible)",exp:"Fresher / Diploma EE",url:"https://rssb.rajasthan.gov.in",app:"https://rssb.rajasthan.gov.in"},
+  {id:"rssb-je-1909-26",cat:"PSU-DIRECT",tit:"RSSB JE Recruitment 2026 Out, Re Apply Online for 1,909 Vacancies",pst:"1,909 Junior Engineer Vacancies",dt:"Re-Apply Open",loc:"Rajasthan / All India",sal:"Official JE Pay Scale",qual:"Diploma in Electrical Engineering (2024 Eligible)",exp:"Fresher / Diploma EE",url:"https://rssb.rajasthan.gov.in",app:"https://rssb.rajasthan.gov.in"},
+  {id:"btsc-je-2809-26",cat:"STATE",tit:"BTSC JE Recruitment 2026: Registration Deadline Extended for 2,809 Vacancies",pst:"2,809 Junior Engineer Vacancies",dt:"Deadline Extended",loc:"Bihar (State Govt)",sal:"Level-6 (Official JE Pay Scale)",qual:"Diploma in Electrical Engineering (2024 Eligible)",exp:"Fresher / Diploma EE",url:"https://btsc.bihar.gov.in",app:"https://btsc.bihar.gov.in"},
+  {id:"iocl-je-alert-26",cat:"PSU-DIRECT",tit:"IOCL JE Recruitment 2026 Official Notice Verification Alert",pst:"Check Official Career Portal",dt:"Latest Official Update",loc:"All India (IOCL Refineries)",sal:"Official PSU JE Scale",qual:"Diploma in Electrical Engineering",exp:"Fresher / Diploma EE",url:"https://iocl.com",app:"https://iocl.com"}
+];
+var mJobs = JSON.parse(localStorage.getItem("ecd_mj") || "[]"), jsonJobs = [], jobStatuses = JSON.parse(localStorage.getItem("ecd_statuses") || "{}");
+var pr = JSON.parse(localStorage.getItem("ecd_pr") || '{"n":"Electrical Career Desk","w":"Welcome, Kundan Kumar","s":"Diploma Electrical Engineering • 2024 Pass-Out • JE / Technician Aspirant","p":""}');
+var exs = JSON.parse(localStorage.getItem("ecd_ex") || "[]"), docRecords = JSON.parse(localStorage.getItem("ecd_doc_records") || "[]"), mainDriveUrl = localStorage.getItem("ecd_drive_main") || "";
+var studyLogs = JSON.parse(localStorage.getItem("ecd_study_logs") || "{}");
+var syl = JSON.parse(localStorage.getItem("ecd_sy") || '[{"n":"Basic Electrical & Network Theorems","p":70,"r":"1st Revision","d":false},{"n":"AC Fundamentals & Magnetic Circuits","p":75,"r":"1st Revision","d":false},{"n":"Transformers (1-Phase & 3-Phase)","p":80,"r":"2nd Revision","d":true},{"n":"DC Machines & Synchronous Machines","p":60,"r":"Pending","d":false},{"n":"Induction Motors & Fractional HP Motors","p":65,"r":"1st Revision","d":false},{"n":"Generation, Transmission & Distribution","p":55,"r":"Pending","d":false},{"n":"Switchgear, Protection & Earthing","p":50,"r":"Pending","d":false},{"n":"Measurements, Estimation & Basic Electronics","p":60,"r":"1st Revision","d":false}]');
+
+const todayISO = new Date().toISOString().slice(0, 10);
+document.getElementById("stDate").value = todayISO;
+document.getElementById("stMonth").value = todayISO.slice(0, 7);
+
+function saveLocalAll(){localStorage.setItem("ecd_mj",JSON.stringify(mJobs));localStorage.setItem("ecd_statuses",JSON.stringify(jobStatuses));localStorage.setItem("ecd_pr",JSON.stringify(pr));localStorage.setItem("ecd_ex",JSON.stringify(exs));localStorage.setItem("ecd_sy",JSON.stringify(syl));localStorage.setItem("ecd_drive_main",mainDriveUrl);localStorage.setItem("ecd_doc_records",JSON.stringify(docRecords));localStorage.setItem("ecd_study_logs",JSON.stringify(studyLogs));}
+async function pushToCloud(){saveLocalAll();if(!currentUser)return;const bdg=document.getElementById("cloudBdg");bdg.textContent="☁️ Saving...";try{await setDoc(doc(db,"users",currentUser.uid,"private","electricalCareerDesk"),{pr,mJobs,exs,syl,mainDriveUrl,docRecords,jobStatuses,studyLogs,updatedAt:new Date().toISOString()});bdg.textContent="☁️ Cloud Saved";}catch(e){bdg.textContent="⚠️ Local Only";}}
+async function pullFromCloud(){if(!currentUser)return;const bdg=document.getElementById("cloudBdg");bdg.textContent="☁️ Loading...";try{const snap=await getDoc(doc(db,"users",currentUser.uid,"private","electricalCareerDesk"));if(snap.exists()){const d=snap.data();if(d.pr)pr=d.pr;if(Array.isArray(d.mJobs))mJobs=d.mJobs;if(Array.isArray(d.exs))exs=d.exs;if(Array.isArray(d.syl)&&d.syl.length)syl=d.syl;if(typeof d.mainDriveUrl==="string")mainDriveUrl=d.mainDriveUrl;if(Array.isArray(d.docRecords))docRecords=d.docRecords;if(d.jobStatuses)jobStatuses=d.jobStatuses;if(d.studyLogs)studyLogs=d.studyLogs;saveLocalAll();bdg.textContent="☁️ Cloud Synced";}else{await pushToCloud();}}catch(e){bdg.textContent="⚠️ Local Cache";}document.getElementById("uName").textContent=pr.n||"Electrical Career Desk";document.getElementById("uWelcome").textContent=pr.w||"Welcome, Kundan Kumar";document.getElementById("uSub").textContent=pr.s||"Diploma Electrical Engineering • 2024 Pass-Out • JE / Technician Aspirant";if(pr.p)document.getElementById("pImg").src=pr.p;document.getElementById("mainDriveInput").value=mainDriveUrl;renStudy();renEx();renSyl();renDocTable();renderAllJobs();}
+
+document.getElementById("loginForm").addEventListener("submit",async(e)=>{e.preventDefault();const errEl=document.getElementById("authErr"),btn=document.getElementById("lBtn");errEl.textContent="";btn.disabled=true;btn.textContent="Verifying...";try{await signInWithEmailAndPassword(auth,document.getElementById("lEmail").value.trim(),document.getElementById("lPass").value);}catch(err){errEl.textContent="Galat User ID ya Password.";}finally{btn.disabled=false;btn.textContent="Unlock Career Desk";}});
+onAuthStateChanged(auth,async(user)=>{if(user){currentUser=user;document.getElementById("authGate").classList.add("hid");document.getElementById("mainApp").classList.remove("hid");await pullFromCloud();syncJson(false);}else{currentUser=null;document.getElementById("mainApp").classList.add("hid");document.getElementById("authGate").classList.remove("hid");}});
+window.doLogout=()=>signOut(auth);
+
+function isBadUrl(u){return!/(\.gov\.in|\.nic\.in|\.org\.in|\.ac\.in|wbsetcl\.in|rssb\.rajasthan\.gov\.in|btsc\.bihar\.gov\.in|bhel\.in|ntpc\.co\.in|nhpcindia\.com|hurl\.net\.in|iocl\.com|ongcindia\.com|gailonline\.com|sailcareers\.com|coalindia\.in|powergrid\.in|rites\.com|bel-india\.in|hal-india\.co\.in|npcilcareers\.co\.in)/i.test(u||"")}
+function isGateJob(raw){return/\bgate\b/i.test((raw.cat||"")+" "+(raw.tit||"")+" "+(raw.qual||""))}
+function isPrio(l){return/bihar|patna|barauni|jharkhand|ranchi|sindri|uttar pradesh|lucknow|gorakhpur|west bengal|kolkata|rajasthan/i.test(l||"")}
+window.setJobSt=function(id,val){jobStatuses[id]=val;localStorage.setItem("ecd_st_"+id,val);pushToCloud();};
+window.renderAllJobs=function(){var f=document.getElementById("stF").value,all=mJobs.concat(jsonJobs).concat(baseJobs),seen={},list=[];all.forEach(function(raw){if(isGateJob(raw))return;var key=(raw.id||raw.tit||"").toLowerCase().trim(),u=raw.url||"#",a=raw.app||u;if(!key||seen[key]||isBadUrl(u)||isBadUrl(a))return;seen[key]=1;var j={id:raw.id||key,cat:raw.cat||"PSU-DIRECT",tit:raw.tit||"Official Vacancy",pst:raw.pst||"Check Notice",dt:raw.dt||"Check Notice",loc:raw.loc||"India",sal:raw.sal||"Official JE Pay Scale",qual:raw.qual||"Diploma in Electrical Engineering",exp:raw.exp||"2024 Batch Eligible",url:u,app:a};if((cur==="ALL"||j.cat===cur)&&(f==="ALL"||isPrio(j.loc)))list.push(j);});list.sort(function(a,b){return(isPrio(b.loc)?1:0)-(isPrio(a.loc)?1:0)});document.getElementById("tabLbl").textContent="Showing "+list.length+" Official Vacancies ("+cur+")";if(!list.length){document.getElementById("jobsList").innerHTML='<div class="emp">No active official Diploma vacancy found.</div>';return;}document.getElementById("jobsList").innerHTML=list.map(function(j){var st=jobStatuses[j.id]||localStorage.getItem("ecd_st_"+j.id)||"New";return'<div class="card"><div class="jtop"><div class="jtit"><span class="bdg-b">'+j.cat+'</span> '+j.tit+(isPrio(j.loc)?' <span class="bdg-g">★ Priority</span>':'')+'</div><select onchange="setJobSt(\''+j.id+'\',this.value)"><option value="New"'+(st==='New'?' selected':'')+'>New</option><option value="Applied"'+(st==='Applied'?' selected':'')+'>Applied ✓</option><option value="Admit"'+(st==='Admit'?' selected':'')+'>Admit Card</option></select></div><div class="hl"><div style="color:#1e3a8a">NO. OF POSTS: <span style="color:#0f172a">'+j.pst+'</span></div><div><span class="dt-hl">⏰ CLOSING DATE: '+j.dt+'</span></div></div><div class="dg"><div><span class="lbl">Location:</span> '+j.loc+'</div><div><span class="lbl">Salary:</span> '+j.sal+'</div><div><span class="lbl">Eligibility:</span> '+j.qual+'</div><div><span class="lbl">Exp &amp; Age:</span> '+j.exp+'</div></div><div class="lrow"><a href="'+j.url+'" target="_blank" rel="noopener noreferrer" class="btn b-br">Official Portal ↗</a><a href="'+j.app+'" target="_blank" rel="noopener noreferrer" class="btn b-gr">Direct Notice / Apply ↗</a></div></div>';}).join("");};
+window.syncJson=function(m){fetch("./jobs.json?t="+Date.now()).then(r=>r.json()).then(d=>{var a=(Array.isArray(d)?d:(d.jobs||[])).filter(x=>!isGateJob(x));if(a.length)jsonJobs=a;document.getElementById("syncBdg").textContent="Synced: "+(d.last_updated||a.length+" Official Jobs");renderAllJobs();if(m)alert("Synced "+a.length+" Official Diploma Vacancies!");}).catch(()=>{document.getElementById("syncBdg").textContent="Official Portals Ready";renderAllJobs();});};
+window.goTab=function(t){cur=t;["ALL","PSU-DIRECT","STATE","RAILWAY","SSC","PRIVATE","STUDY","EXAMS","SYLLABUS","DOCS"].forEach(x=>{var b=document.getElementById("t-"+x);if(b)b.classList.toggle("act",x===t);});document.getElementById("s-jobs").classList.toggle("hid",["STUDY","EXAMS","SYLLABUS","DOCS"].includes(t));document.getElementById("s-study").classList.toggle("hid",t!=="STUDY");document.getElementById("s-exams").classList.toggle("hid",t!=="EXAMS");document.getElementById("s-syllabus").classList.toggle("hid",t!=="SYLLABUS");document.getElementById("s-docs").classList.toggle("hid",t!=="DOCS");if(!["STUDY","EXAMS","SYLLABUS","DOCS"].includes(t))renderAllJobs();};
+window.openMod=()=>document.getElementById("mod").classList.remove("hid");window.closeMod=()=>document.getElementById("mod").classList.add("hid");
+window.svJob=function(){var t=document.getElementById("fTit").value.trim(),u=document.getElementById("fUrl").value.trim();if(!t||!u||isBadUrl(u))return alert("Enter Official Portal URL only");mJobs.unshift({id:"m_"+Date.now(),cat:document.getElementById("fCat").value,tit:t,pst:document.getElementById("fPst").value||"-",dt:document.getElementById("fDt").value||"-",loc:document.getElementById("fLoc").value||"India",sal:document.getElementById("fSal").value||"-",url:u,app:u});closeMod();renderAllJobs();pushToCloud();};
+document.getElementById("pIn").onchange=function(e){var f=e.target.files[0];if(!f)return;var r=new FileReader();r.onload=function(v){pr.p=v.target.result;document.getElementById("pImg").src=pr.p;pushToCloud();};r.readAsDataURL(f);};
+window.editProf=function(){var n=prompt("Portal Title:",pr.n);if(n)pr.n=n;var w=prompt("Welcome Line:",pr.w||"Welcome, Kundan Kumar");if(w)pr.w=w;var s=prompt("Subtitle:",pr.s);if(s)pr.s=s;document.getElementById("uName").textContent=pr.n;document.getElementById("uWelcome").textContent=pr.w;document.getElementById("uSub").textContent=pr.s;pushToCloud();};
+
+// LAST 3 DAYS CIRCLES + STUDY TRACKER
+function getOffsetDateISO(offsetDays){
+  var d = new Date();
+  d.setDate(d.getDate() + offsetDays);
+  return d.toISOString().slice(0, 10);
+}
+function renderLast3DaysCircles(){
+  var offsets = [-2, -1, 0];
+  offsets.forEach(function(off, idx){
+    var dt = getOffsetDateISO(off);
+    var rec = studyLogs[dt];
+    var h = rec && rec.s !== "Absent" ? Math.min(24, Math.max(0, parseFloat(rec.h) || 0)) : 0;
+    var deg = (h / 24) * 360;
+    var color = (rec && rec.s === "Absent") ? "#dc2626" : "#2563eb";
+    document.getElementById("l3Ring" + idx).style.background = "conic-gradient(" + color + " " + deg + "deg, #dbeafe " + deg + "deg)";
+    document.getElementById("l3Hrs" + idx).textContent = (rec && rec.s === "Absent") ? "Abs" : (h + "h");
+    document.getElementById("l3Hrs" + idx).style.color = color;
+    var shortLbl = off === 0 ? "Aaj" : (off === -1 ? "Kal" : dt.slice(8, 10) + "/" + dt.slice(5, 7));
+    document.getElementById("l3Lbl" + idx).textContent = shortLbl;
+  });
+}
+window.openStudyForOffset = function(off){
+  var dt = getOffsetDateISO(off);
+  goTab("STUDY");
+  document.getElementById("stDate").value = dt;
+  syncRingForDate();
+};
+function updateRingUI(hrs, label){
+  var h = Math.min(24, Math.max(0, parseFloat(hrs) || 0));
+  var deg = (h / 24) * 360;
+  var grad = "conic-gradient(#2563eb " + deg + "deg, #dbeafe " + deg + "deg)";
+  document.getElementById("studyRing").style.background = grad;
+  document.getElementById("ringHrsText").textContent = h + " / 24h";
+  document.getElementById("ringDateLbl").textContent = label || todayISO;
+  document.getElementById("ringPctLbl").textContent = Math.round((h / 24) * 100) + "% of 24 Hours";
+  renderLast3DaysCircles();
+}
+window.syncRingForDate = function(){
+  var dt = document.getElementById("stDate").value;
+  if(!dt) return;
+  document.getElementById("stMonth").value = dt.slice(0, 7);
+  var rec = studyLogs[dt];
+  document.getElementById("stHrs").value = rec ? rec.h : "";
+  document.getElementById("stStat").value = rec ? rec.s : "Present";
+  document.getElementById("stTopic").value = rec ? rec.t : "";
+  updateRingUI(rec ? rec.h : 0, dt);
+  renStudy();
+};
+window.saveStudyEntry = function(){
+  var dt = document.getElementById("stDate").value;
+  if(!dt) return alert("Date select karein!");
+  var st = document.getElementById("stStat").value;
+  var hrs = st === "Absent" ? 0 : Math.min(24, Math.max(0, parseFloat(document.getElementById("stHrs").value) || 0));
+  var top = document.getElementById("stTopic").value.trim() || (st === "Absent" ? "Absent" : "-");
+  studyLogs[dt] = {h: hrs, s: st, t: top};
+  document.getElementById("stMonth").value = dt.slice(0, 7);
+  updateRingUI(hrs, dt);
+  renStudy();
+  pushToCloud();
+};
+window.pickStudyDay = function(dt){
+  document.getElementById("stDate").value = dt;
+  syncRingForDate();
+  window.scrollTo({top: 0, behavior: "smooth"});
+};
+window.renStudy = function(){
+  var ym = document.getElementById("stMonth").value || todayISO.slice(0, 7);
+  var parts = ym.split("-"), yr = parseInt(parts[0]), mo = parseInt(parts[1]);
+  var daysInMonth = new Date(yr, mo, 0).getDate();
+  var dayNames = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+  var totalHrs = 0, presentDays = 0, absentDays = 0, rows = "";
+  for(var d = 1; d <= daysInMonth; d++){
+    var ds = ym + "-" + (d < 10 ? "0" + d : d);
+    var dayName = dayNames[new Date(yr, mo - 1, d).getDay()];
+    var rec = studyLogs[ds];
+    var rowCls = rec ? (rec.s === "Absent" ? "abs" : (rec.h > 0 ? "done" : "")) : "";
+    if(rec){
+      totalHrs += (parseFloat(rec.h) || 0);
+      if(rec.s === "Absent") absentDays++;
+      else if(rec.h > 0) presentDays++;
     }
+    var stBadge = !rec ? '<span style="color:#64748b">-</span>' : (rec.s === "Absent" ? '<span class="bdg-r">❌ Absent</span>' : '<span class="bdg-g">✅ Present</span>');
+    rows += '<tr class="' + rowCls + '"><td><b>' + d + '</b> (' + ds + ')</td><td>' + dayName + '</td><td>' + stBadge + '</td><td><b>' + (rec ? rec.h + ' hrs' : '-') + '</b></td><td>' + (rec ? rec.t : '-') + '</td><td><button onclick="pickStudyDay(\'' + ds + '\')" class="btn b-lt" style="padding:3px 7px;font-size:11px">Fill / Edit</button></td></tr>';
+  }
+  document.getElementById("studyTableBody").innerHTML = rows;
+  document.getElementById("stMonthSummary").innerHTML = '<span class="bdg-g">✅ Present: ' + presentDays + ' Days</span><span class="bdg-r">❌ Absent: ' + absentDays + ' Days</span><span class="bdg-b">⏱️ Monthly Total: ' + totalHrs.toFixed(1) + ' Hours</span>';
+  var selDt = document.getElementById("stDate").value || todayISO;
+  var selRec = studyLogs[selDt];
+  updateRingUI(selRec ? selRec.h : 0, selDt);
+};
+window.dlStudyCSV = function(){var ym=document.getElementById("stMonth").value||todayISO.slice(0,7),parts=ym.split("-"),days=new Date(parseInt(parts[0]),parseInt(parts[1]),0).getDate(),csv="Sr,Date,Status,Hours,Topics\n";for(var d=1;d<=days;d++){var ds=ym+"-"+(d<10?"0"+d:d),r=studyLogs[ds]||{s:"Not Logged",h:0,t:""};csv+=d+',"'+ds+'","'+r.s+'",'+r.h+',"'+(r.t||"")+'"\n';}var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));a.download="EE_Study_Log_"+ym+".csv";a.click();};
 
-    function logoutUser() {
-      auth.signOut();
-    }
-
-    auth.onAuthStateChanged(user => {
-      if (user) {
-        currentUser = user;
-        document.getElementById("loginBox").classList.add("hidden");
-        document.getElementById("appBox").classList.remove("hidden");
-        loadJobs();
-        renderStudyMonth();
-        loadDocsState();
-        renderSyllabusTable();
-        renderExamTable();
-      } else {
-        currentUser = null;
-        document.getElementById("appBox").classList.add("hidden");
-        document.getElementById("loginBox").classList.remove("hidden");
-      }
-    });
-
-    function switchTab(tab) {
-      ["jobs", "study", "docs", "syllabus", "marks"].forEach(t => {
-        const sec = document.getElementById("section-" + t);
-        if (sec) sec.classList.toggle("hidden", t !== tab);
-        const btn = document.getElementById("tab-" + t);
-        if (btn) {
-          btn.className = (t === tab)
-            ? "nav-subtab py-2 px-3 rounded-xl bg-blue-50 text-blue-800 border border-blue-300 text-xs font-semibold"
-            : "nav-subtab py-2 px-3 rounded-xl bg-white hover:bg-blue-50 text-slate-800 border border-blue-200 text-xs font-semibold";
-        }
-      });
-    }
-
-    function setCategory(cat) {
-      activeCategory = cat;
-      document.querySelectorAll(".cat-pill").forEach(btn => {
-        const isActive = btn.id === "cat-" + cat;
-        btn.className = isActive
-          ? "cat-pill px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-blue-600 text-white shadow-sm"
-          : "cat-pill px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-700 border border-blue-200 hover:bg-blue-50";
-      });
-      renderJobs();
-    }
-
-    async function loadJobs(showToast = false) {
-      const syncBadge = document.getElementById("syncStatusBadge");
-      const candidateCols = ["electrical_jobs", "jobs", "ee_jobs"];
-      try {
-        let found = false;
-        for (const col of candidateCols) {
-          const snap = await db.collection(col).limit(50).get();
-          if (!snap.empty) {
-            activeCollection = col;
-            const firestoreJobs = snap.docs
-              .map(d => ({ id: d.id, ...d.data() }))
-              .filter(j => !`${j.title || ""} ${j.category || ""}`.toUpperCase().includes("GATE"));
-            allJobs = firestoreJobs.length ? firestoreJobs : diplomaElectricalJobs;
-            found = true;
-            break;
-          }
-        }
-        if (!found) allJobs = diplomaElectricalJobs;
-        const nowStr = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
-        if (syncBadge) syncBadge.textContent = `Synced: 10 Dec 2026 • ${nowStr}`;
-        renderJobs();
-        if (showToast) alert("Electrical Diploma vacancies synced!");
-      } catch (e) {
-        allJobs = diplomaElectricalJobs;
-        renderJobs();
-      }
-    }
-
-    function renderJobs() {
-      const stateVal = document.getElementById("stateFilter").value;
-      const listEl = document.getElementById("jobsList");
-      const countEl = document.getElementById("vacancyCountText");
-
-      const filtered = allJobs.filter(job => {
-        const catText = (job.category || "").toUpperCase();
-        if (catText.includes("GATE")) return false;
-        const catMatch = activeCategory === "ALL" || catText.includes(activeCategory);
-        const locText = `${job.location || ""} ${job.title || ""}`.toUpperCase();
-        const stateMatch = stateVal === "ALL" || locText.includes(stateVal);
-        return catMatch && stateMatch;
-      });
-
-      if (countEl) {
-        countEl.textContent = `Showing ${filtered.length} Official Vacancies (${activeCategory === "ALL" ? "ALL" : activeCategory})`;
-      }
-
-      if (!filtered.length) {
-        listEl.innerHTML = `<div class="bg-white border border-blue-200 rounded-2xl p-6 text-sm text-slate-600">No vacancies match this filter.</div>`;
-        return;
-      }
-
-      listEl.innerHTML = filtered.map(job => {
-        const titleText = job.title || job.role || "Diploma Electrical Vacancy";
-        const catText = (job.category || "PSU DIRECT").toUpperCase();
-        const postsText = job.posts || job.vacancies || "Diploma / Technician Posts";
-        const closingText = job.closingDate || job.lastDate || job.postedDate || "Check Notification";
-        const locText = job.location || "All India / State Power";
-        const salText = job.salary || "Official JE Pay Scale";
-        const eligText = job.eligibility || "Diploma in Electrical Engineering (2024 Eligible)";
-        const applyUrl = job.link || job.applyLink || job.url || "#";
-
-        return `
-          <div class="bg-white border border-blue-200 rounded-2xl p-5 shadow-sm hover:border-blue-400 transition space-y-3">
-            <div class="flex flex-wrap items-start justify-between gap-2">
-              <div class="flex flex-wrap items-center gap-2">
-                <span class="text-[11px] font-bold uppercase px-2.5 py-0.5 rounded bg-blue-50 text-blue-800 border border-blue-200">${catText}</span>
-                <h2 class="text-base sm:text-lg font-bold text-slate-900">${titleText}</h2>
-              </div>
-              <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-blue-600 text-white">${job.status || "New"}</span>
-            </div>
-
-            <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-700 bg-blue-50/60 border border-blue-100 rounded-xl px-3.5 py-2">
-              <div><strong class="text-slate-900">NO. OF POSTS:</strong> ${postsText}</div>
-              <div class="font-semibold text-blue-800">STATUS / CLOSING: ${closingText}</div>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-2 text-xs text-slate-700 pt-1">
-              <div><strong class="text-slate-900">Location:</strong> ${locText}</div>
-              <div><strong class="text-slate-900">Salary:</strong> ${salText}</div>
-              <div><strong class="text-slate-900">Eligibility:</strong> ${eligText}</div>
-            </div>
-
-            <div class="flex flex-wrap items-center gap-2.5 pt-2">
-              ${applyUrl && applyUrl !== "#"
-                ? `<a href="${applyUrl}" target="_blank" rel="noopener" class="px-3.5 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold">Official Portal / Apply ↗</a>`
-                : `<span class="px-3.5 py-1.5 rounded-lg bg-blue-50 text-blue-700 border border-blue-200 text-xs font-semibold">Official Notice</span>`
-              }
-            </div>
-          </div>
-        `;
-      }).join("");
-    }
-
-    function openAddJobModal() { document.getElementById("addJobModal").classList.remove("hidden"); }
-    function closeAddJobModal() { document.getElementById("addJobModal").classList.add("hidden"); }
-
-    async function saveNewJob() {
-      const title = document.getElementById("newJobTitle").value.trim();
-      if (!title) return;
-      const newDoc = {
-        title,
-        category: document.getElementById("newJobCat").value,
-        closingDate: document.getElementById("newJobClosing").value.trim() || "Check Notification",
-        posts: document.getElementById("newJobPosts").value.trim() || "Diploma EE Posts",
-        location: document.getElementById("newJobLocation").value.trim() || "All India / State Power",
-        salary: document.getElementById("newJobSalary").value.trim() || "Official JE Pay Scale",
-        eligibility: document.getElementById("newJobEligibility").value.trim() || "Diploma in Electrical Engineering",
-        link: document.getElementById("newJobLink").value.trim() || "",
-        status: "New"
-      };
-      try {
-        await db.collection(activeCollection).add(newDoc);
-        closeAddJobModal();
-        document.getElementById("newJobTitle").value = "";
-        loadJobs();
-      } catch (e) {
-        allJobs.unshift(newDoc);
-        closeAddJobModal();
-        renderJobs();
-      }
-    }
-
-    // --- STUDY LOG (1-31 MONTH TABLE + 24H RING) ---
-    function getStudyStore() {
-      return JSON.parse(localStorage.getItem("ee_study_logs_v1") || "{}");
-    }
-    function setStudyStore(obj) {
-      localStorage.setItem("ee_study_logs_v1", JSON.stringify(obj));
-    }
-
-    function saveDayStudyRecord() {
-      const dateStr = document.getElementById("studyDateInput").value || "2026-12-10";
-      const hoursVal = parseFloat(document.getElementById("studyHoursInput").value) || 0;
-      const statusVal = document.getElementById("studyStatusInput").value;
-      const topicVal = document.getElementById("studyTopicInput").value.trim();
-
-      const store = getStudyStore();
-      store[dateStr] = { hours: hoursVal, status: statusVal, topic: topicVal };
-      setStudyStore(store);
-
-      if (currentUser) {
-        db.collection("users").doc(currentUser.uid).collection("study_days").doc(dateStr).set({
-          date: dateStr, hours: hoursVal, status: statusVal, topic: topicVal
-        }).catch(() => {});
-      }
-      renderStudyMonth();
-    }
-
-    function fillEditDay(dateStr) {
-      const store = getStudyStore();
-      const rec = store[dateStr] || { hours: "", status: "Present (Padhai Hui)", topic: "" };
-      document.getElementById("studyDateInput").value = dateStr;
-      document.getElementById("studyHoursInput").value = rec.hours;
-      document.getElementById("studyStatusInput").value = rec.status || "Present (Padhai Hui)";
-      document.getElementById("studyTopicInput").value = rec.topic || "";
-      updateRingForDate(dateStr);
-      window.scrollTo({ top: 180, behavior: "smooth" });
-    }
-
-    function updateRingForDate(dateStr) {
-      const store = getStudyStore();
-      const rec = store[dateStr] || { hours: 0 };
-      const hrs = Number(rec.hours || 0);
-      const pct = Math.min(100, Math.round((hrs / 24) * 100));
-      document.getElementById("ringHoursLabel").textContent = `${hrs}/24h`;
-      document.getElementById("ringDateLabel").textContent = dateStr;
-      document.getElementById("ringPctText").textContent = `${pct}% of 24 Hours`;
-      document.getElementById("study24Ring").style.strokeDashoffset = 239 - (239 * pct) / 100;
-    }
-
-    function renderStudyMonth() {
-      const ym = document.getElementById("studyMonthInput").value || "2026-12";
-      const [yearStr, monthStr] = ym.split("-");
-      const year = parseInt(yearStr, 10);
-      const month = parseInt(monthStr, 10);
-      const daysInMonth = new Date(year, month, 0).getDate();
-      const store = getStudyStore();
-
-      const selectedDate = document.getElementById("studyDateInput").value;
-      if (!selectedDate || !selectedDate.startsWith(ym)) {
-        document.getElementById("studyDateInput").value = `${ym}-10`;
-      }
-      updateRingForDate(document.getElementById("studyDateInput").value);
-
-      let presentCount = 0;
-      let absentCount = 0;
-      let totalHours = 0;
-      const dayNames = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
-      const rowsHtml = [];
-
-      for (let d = 1; d <= daysInMonth; d++) {
-        const dd = String(d).padStart(2, "0");
-        const fullDate = `${ym}-${dd}`;
-        const dayName = dayNames[new Date(year, month - 1, d).getDay()];
-        const rec = store[fullDate];
-
-        let statusCell = `<span class="text-slate-400">-</span>`;
-        let hoursCell = `<span class="text-slate-400">-</span>`;
-        let topicCell = `<span class="text-slate-400">-</span>`;
-
-        if (rec) {
-          if ((rec.status || "").includes("Absent")) {
-            absentCount++;
-            statusCell = `<span class="px-2 py-0.5 rounded bg-red-50 text-red-700 font-semibold">Absent</span>`;
-          } else {
-            presentCount++;
-            statusCell = `<span class="px-2 py-0.5 rounded bg-blue-50 text-blue-800 font-semibold">Present</span>`;
-          }
-          const h = Number(rec.hours || 0);
-          totalHours += h;
-          hoursCell = `<span class="font-semibold text-slate-900">${h}h</span>`;
-          topicCell = `<span class="text-slate-800">${rec.topic || "-"}</span>`;
-        }
-
-        rowsHtml.push(`
-          <tr class="hover:bg-blue-50/40">
-            <td class="py-2.5 px-4 font-medium text-slate-800">${d} (${fullDate})</td>
-            <td class="py-2.5 px-3 text-slate-600">${dayName}</td>
-            <td class="py-2.5 px-3">${statusCell}</td>
-            <td class="py-2.5 px-3">${hoursCell}</td>
-            <td class="py-2.5 px-4">${topicCell}</td>
-            <td class="py-2.5 px-4 text-right">
-              <button onclick="fillEditDay('${fullDate}')" class="px-2.5 py-1 rounded border border-blue-200 bg-blue-50 hover:bg-blue-100 text-blue-800 font-semibold">
-                Fill / Edit
-              </button>
-            </td>
-          </tr>
-        `);
-      }
-
-      document.getElementById("studyMonthTableBody").innerHTML = rowsHtml.join("");
-      document.getElementById("presentDaysBadge").textContent = `Present: ${presentCount} Days`;
-      document.getElementById("absentDaysBadge").textContent = `Absent: ${absentCount} Days`;
-      document.getElementById("monthlyTotalBadge").textContent = `Monthly Total: ${totalHours.toFixed(1)} Hours`;
-    }
-
-    function downloadStudyCSV() {
-      const ym = document.getElementById("studyMonthInput").value || "2026-12";
-      const store = getStudyStore();
-      let csv = "Date,Status,Hours,Topic\n";
-      Object.keys(store).sort().filter(k => k.startsWith(ym)).forEach(k => {
-        const r = store[k];
-        csv += `"${k}","${r.status || ""}","${r.hours || 0}","${(r.topic || "").replace(/"/g, '""')}"\n`;
-      });
-      triggerDownload(csv, `ee-study-log-${ym}.csv`, "text/csv");
-    }
-
-    // --- DOCS & DRIVE ---
-    function getDocsList() {
-      return JSON.parse(localStorage.getItem("ee_docs_list_v1") || "[]");
-    }
-    function setDocsList(arr) {
-      localStorage.setItem("ee_docs_list_v1", JSON.stringify(arr));
-    }
-
-    function loadDocsState() {
-      document.getElementById("driveFolderInput").value = localStorage.getItem("ee_drive_folder_v1") || "";
-      renderDocsTable();
-    }
-
-    function saveDriveFolderLink() {
-      const url = document.getElementById("driveFolderInput").value.trim();
-      localStorage.setItem("ee_drive_folder_v1", url);
-      alert("Drive folder link saved!");
-    }
-
-    function openDriveFolder() {
-      const url = document.getElementById("driveFolderInput").value.trim() || "https://drive.google.com";
-      window.open(url, "_blank", "noopener");
-    }
-
-    function addDocumentRow() {
-      const cert = document.getElementById("docCertInput").value.trim();
-      const docName = document.getElementById("docNameInput").value.trim() || "Diploma / Certificate";
-      if (!cert) return;
-      const list = getDocsList();
-      list.push({
-        docName,
-        cert,
-        dob: document.getElementById("docDobInput").value.trim() || "-",
-        passing: document.getElementById("docPassInput").value.trim() || "-",
-        perc: document.getElementById("docPercInput").value.trim() || "-",
-        link: document.getElementById("docLinkInput").value.trim() || ""
-      });
-      setDocsList(list);
-      ["docNameInput", "docCertInput", "docDobInput", "docPassInput", "docPercInput", "docLinkInput"].forEach(id => {
-        document.getElementById(id).value = "";
-      });
-      renderDocsTable();
-    }
-
-    function deleteDocRow(idx) {
-      const list = getDocsList();
-      list.splice(idx, 1);
-      setDocsList(list);
-      renderDocsTable();
-    }
-
-    function copyTextValue(val) {
-      navigator.clipboard?.writeText(val).catch(() => {});
-    }
-
-    function renderDocsTable() {
-      const list = getDocsList();
-      const tbody = document.getElementById("docsTableBody");
-      if (!list.length) {
-        tbody.innerHTML = `<tr><td colspan="8" class="py-6 text-center text-slate-500">No document added yet.</td></tr>`;
-        return;
-      }
-      tbody.innerHTML = list.map((d, idx) => `
-        <tr class="hover:bg-blue-50/40">
-          <td class="py-2.5 px-3 font-semibold text-slate-600">${idx + 1}</td>
-          <td class="py-2.5 px-3 font-semibold text-slate-900">${d.docName}</td>
-          <td class="py-2.5 px-3"><button onclick="copyTextValue('${d.cert.replace(/'/g, "")}')" class="text-blue-700 underline font-medium">${d.cert}</button></td>
-          <td class="py-2.5 px-3">${d.dob}</td>
-          <td class="py-2.5 px-3">${d.passing}</td>
-          <td class="py-2.5 px-3">${d.perc}</td>
-          <td class="py-2.5 px-3">${d.link ? `<a href="${d.link}" target="_blank" rel="noopener" class="text-blue-600 underline font-semibold">Open PDF ↗</a>` : "-"}</td>
-          <td class="py-2.5 px-3 text-right"><button onclick="deleteDocRow(${idx})" class="px-2 py-1 rounded bg-red-50 text-red-600 font-semibold">Delete</button></td>
-        </tr>
-      `).join("");
-    }
-
-    function downloadDocsCSV() {
-      const list = getDocsList();
-      let csv = "Sr,Document,Certificate/Roll No,DOB,Passing Date,Percentage/CGPA,Drive Link\n";
-      list.forEach((d, i) => {
-        csv += `${i + 1},"${d.docName}","${d.cert}","${d.dob}","${d.passing}","${d.perc}","${d.link}"\n`;
-      });
-      triggerDownload(csv, "ee-documents.csv", "text/csv");
-    }
-
-    // --- SYLLABUS CHART ---
-    function getSyllabusList() {
-      const saved = localStorage.getItem("ee_syllabus_v1");
-      return saved ? JSON.parse(saved) : defaultSyllabusItems;
-    }
-    function setSyllabusList(arr) {
-      localStorage.setItem("ee_syllabus_v1", JSON.stringify(arr));
-    }
-
-    function updateSyllabusItem(idx, field, val) {
-      const list = getSyllabusList();
-      if (field === "progress") {
-        list[idx].progress = Math.max(0, Math.min(100, Number(val) || 0));
-      } else if (field === "revision") {
-        list[idx].revision = val;
-      } else if (field === "done") {
-        list[idx].done = Boolean(val);
-      }
-      setSyllabusList(list);
-      renderSyllabusTable();
-    }
-
-    function renderSyllabusTable() {
-      const list = getSyllabusList();
-      const avg = list.length
-        ? Math.round(list.reduce((acc, s) => acc + Number(s.progress || 0), 0) / list.length)
-        : 0;
-      document.getElementById("overallSyllabusBadge").textContent = `Overall: ${avg}%`;
-
-      document.getElementById("syllabusTableBody").innerHTML = list.map((s, i) => `
-        <tr class="hover:bg-blue-50/40">
-          <td class="py-3 px-4 font-semibold text-slate-900">${s.subject}</td>
-          <td class="py-3 px-4">
-            <div class="flex items-center gap-2.5">
-              <input type="number" min="0" max="100" value="${s.progress}"
-                onchange="updateSyllabusItem(${i}, 'progress', this.value)"
-                class="w-16 px-2 py-1 rounded-lg bg-blue-50/60 border border-blue-200 text-xs font-semibold" />
-              <span class="text-slate-500">%</span>
-              <div class="flex-1 min-w-[80px] h-2.5 rounded-full bg-blue-100 overflow-hidden">
-                <div class="h-full bg-blue-600 rounded-full" style="width:${s.progress}%"></div>
-              </div>
-            </div>
-          </td>
-          <td class="py-3 px-4">
-            <select onchange="updateSyllabusItem(${i}, 'revision', this.value)"
-              class="px-2.5 py-1.5 rounded-lg bg-blue-50/60 border border-blue-200 text-xs font-medium text-blue-900">
-              <option value="Pending" ${s.revision === "Pending" ? "selected" : ""}>Pending</option>
-              <option value="1st Revision" ${s.revision === "1st Revision" ? "selected" : ""}>1st Revision</option>
-              <option value="2nd Revision" ${s.revision === "2nd Revision" ? "selected" : ""}>2nd Revision</option>
-              <option value="3rd Revision" ${s.revision === "3rd Revision" ? "selected" : ""}>3rd Revision</option>
-            </select>
-          </td>
-          <td class="py-3 px-4 text-center">
-            <input type="checkbox" ${s.done ? "checked" : ""} onchange="updateSyllabusItem(${i}, 'done', this.checked)"
-              class="w-4 h-4 accent-blue-600 rounded cursor-pointer" />
-          </td>
-        </tr>
-      `).join("");
-    }
-
-    // --- EXAM MARKS & ADMIT CARD ---
-    function getExamsList() {
-      return JSON.parse(localStorage.getItem("ee_exams_list_v1") || "[]");
-    }
-    function setExamsList(arr) {
-      localStorage.setItem("ee_exams_list_v1", JSON.stringify(arr));
-    }
-
-    function addExamRow() {
-      const name = document.getElementById("examNameInput").value.trim();
-      if (!name) return;
-      const scoredRaw = document.getElementById("examScoredInput").value.trim();
-      const totalRaw = document.getElementById("examTotalInput").value.trim();
-      const list = getExamsList();
-      list.push({
-        name,
-        date: document.getElementById("examDateInput").value || "-",
-        admitLink: document.getElementById("examAdmitLinkInput").value.trim() || "",
-        scored: scoredRaw === "" ? null : Number(scoredRaw),
-        total: totalRaw === "" ? null : Number(totalRaw),
-        cutoff: document.getElementById("examCutoffInput").value.trim() || "-"
-      });
-      setExamsList(list);
-      ["examNameInput", "examDateInput", "examAdmitLinkInput", "examScoredInput", "examTotalInput", "examCutoffInput"].forEach(id => {
-        document.getElementById(id).value = "";
-      });
-      renderExamTable();
-    }
-
-    function deleteExamRow(idx) {
-      const list = getExamsList();
-      list.splice(idx, 1);
-      setExamsList(list);
-      renderExamTable();
-    }
-
-    function renderExamTable() {
-      const list = getExamsList();
-      const tbody = document.getElementById("examTableBody");
-      if (!list.length) {
-        tbody.innerHTML = `<tr><td colspan="9" class="py-6 text-center text-slate-500">No exam added yet.</td></tr>`;
-        return;
-      }
-      tbody.innerHTML = list.map((ex, i) => {
-        const hasScores = ex.scored !== null && ex.total !== null && Number(ex.total) > 0;
-        const statusText = hasScores
-          ? `${((Number(ex.scored) / Number(ex.total)) * 100).toFixed(1)}%`
-          : `<span class="px-2 py-0.5 rounded bg-blue-50 text-blue-700 font-semibold">Pending</span>`;
-
-        return `
-          <tr class="hover:bg-blue-50/40">
-            <td class="py-2.5 px-3 font-semibold text-slate-600">${i + 1}</td>
-            <td class="py-2.5 px-3 font-semibold text-slate-900">${ex.name}</td>
-            <td class="py-2.5 px-3">${ex.date}</td>
-            <td class="py-2.5 px-3">${ex.admitLink ? `<a href="${ex.admitLink}" target="_blank" rel="noopener" class="text-blue-600 underline font-semibold">Admit Card ↗</a>` : "-"}</td>
-            <td class="py-2.5 px-3">${ex.scored !== null ? ex.scored : "-"}</td>
-            <td class="py-2.5 px-3">${ex.total !== null ? ex.total : "-"}</td>
-            <td class="py-2.5 px-3 font-bold text-blue-800">${statusText}</td>
-            <td class="py-2.5 px-3">${ex.cutoff}</td>
-            <td class="py-2.5 px-3 text-right"><button onclick="deleteExamRow(${i})" class="px-2 py-1 rounded bg-red-50 text-red-600 font-semibold">Delete</button></td>
-          </tr>
-        `;
-      }).join("");
-    }
-
-    function downloadMarksCSV() {
-      const list = getExamsList();
-      let csv = "#,Exam,Date,Admit Card,Marks,Total,Cutoff\n";
-      list.forEach((ex, i) => {
-        csv += `${i + 1},"${ex.name}","${ex.date}","${ex.admitLink}","${ex.scored ?? ""}","${ex.total ?? ""}","${ex.cutoff}"\n`;
-      });
-      triggerDownload(csv, "ee-exam-marks.csv", "text/csv");
-    }
-
-    function exportAllBackup() {
-      const payload = {
-        jobs: allJobs,
-        studyLogs: getStudyStore(),
-        docs: getDocsList(),
-        driveFolder: localStorage.getItem("ee_drive_folder_v1") || "",
-        syllabus: getSyllabusList(),
-        exams: getExamsList()
-      };
-      triggerDownload(JSON.stringify(payload, null, 2), "electrical-career-desk-full-backup.json", "application/json");
-    }
-
-    function triggerDownload(content, filename, mimeType) {
-      const blob = new Blob([content], { type: mimeType + ";charset=utf-8;" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = filename;
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      URL.revokeObjectURL(url);
-    }
-  </script>
+// EXAMS, SYLLABUS & DOCS
+window.addEx=function(){var n=document.getElementById("exN").value.trim();if(!n)return alert("Exam Name zaroor bharein!");var mRaw=document.getElementById("exM").value.trim(),tRaw=document.getElementById("exT").value.trim(),m=mRaw!==""?parseFloat(mRaw):null,t=tRaw!==""?parseFloat(tRaw):null,isP=(m===null||isNaN(m)||t===null||isNaN(t)||t<=0);var item={n:n,d:document.getElementById("exD").value||"-",admit:document.getElementById("exAdmit").value.trim()||"",m:isP?"-":m,t:isP?"-":t,p:isP?"PENDING":((m/t)*100).toFixed(2)+"%",c:document.getElementById("exC").value.trim()||"-"};var ei=document.getElementById("editExIdx").value;if(ei!=="")exs[Number(ei)]=item;else exs.unshift(item);cancelExEdit();renEx();pushToCloud();};
+window.editEx=function(i){var e=exs[i];document.getElementById("editExIdx").value=i;document.getElementById("exN").value=e.n;document.getElementById("exD").value=e.d==="-"?"":e.d;document.getElementById("exAdmit").value=e.admit||"";document.getElementById("exM").value=(e.m==="-"||e.m===undefined)?"":e.m;document.getElementById("exT").value=(e.t==="-"||e.t===undefined)?"":e.t;document.getElementById("exC").value=e.c==="-"?"":e.c;document.getElementById("exFormTitle").textContent="✏️ Edit Exam #"+(i+1);document.getElementById("saveExBtn").textContent="Update";document.getElementById("cancelExBtn").classList.remove("hid");};
+window.cancelExEdit=function(){document.getElementById("editExIdx").value="";document.getElementById("exN").value="";document.getElementById("exD").value="";document.getElementById("exAdmit").value="";document.getElementById("exM").value="";document.getElementById("exT").value="";document.getElementById("exC").value="";document.getElementById("exFormTitle").textContent="📊 Exam Marks, Admit Card & History";document.getElementById("saveExBtn").textContent="+ Add";document.getElementById("cancelExBtn").classList.add("hid");};
+window.delEx=function(i){exs.splice(i,1);renEx();pushToCloud();};
+function renEx(){document.getElementById("exBody").innerHTML=exs.length?exs.map((e,i)=>'<tr><td>'+(i+1)+'</td><td><b>'+e.n+'</b></td><td>'+e.d+'</td><td>'+(e.admit?'<a href="'+e.admit+'" target="_blank" rel="noopener noreferrer" class="btn b-br" style="padding:3px 7px;font-size:11px">Admit ↗</a>':'-')+'</td><td>'+e.m+'</td><td>'+e.t+'</td><td>'+((e.p==="PENDING"||e.m==="-")?'<span class="bdg-y">⏳ Pending</span>':'<span style="color:#1d4ed8;font-weight:700">'+e.p+'</span>')+'</td><td>'+e.c+'</td><td style="white-space:nowrap"><button onclick="editEx('+i+')" class="btn b-lt" style="padding:3px 6px;font-size:11px">Edit</button> <button onclick="delEx('+i+')" class="btn b-lt" style="padding:3px 6px;font-size:11px;color:#b91c1c">Del</button></td></tr>').join(""):'<tr><td colspan="9" style="text-align:center;padding:14px">No exam added.</td></tr>';}
+window.dlCSV=function(){var c="Sr,Exam,Date,AdmitCard,Marks,Total,Status_Pct,Cutoff\n"+exs.map((e,i)=>(i+1)+',"'+e.n+'","'+e.d+'","'+(e.admit||"")+'","'+e.m+'","'+e.t+'","'+e.p+'","'+e.c+'"').join("\n");var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([c],{type:"text/csv"}));a.download="EE_Exam_History.csv";a.click();};
+window.updSylP=(i,v)=>{syl[i].p=Math.min(100,Math.max(0,+v||0));renSyl();pushToCloud();};window.updSylR=(i,v)=>{syl[i].r=v;renSyl();pushToCloud();};window.updSylD=(i,c)=>{syl[i].d=c;if(c)syl[i].p=100;renSyl();pushToCloud();};
+function renSyl(){var sum=0;document.getElementById("sylBody").innerHTML=syl.map((s,i)=>{sum+=+s.p;return'<tr class="'+(s.d?'done':'')+'"><td><b>'+s.n+'</b></td><td><input type="number" min="0" max="100" value="'+s.p+'" onchange="updSylP('+i+',this.value)" style="width:58px"> <b>%</b><div class="pbar"><div class="pfill" style="width:'+s.p+'%"></div></div></td><td><select onchange="updSylR('+i+',this.value)"><option value="Pending"'+(s.r==='Pending'?' selected':'')+'>❌ Pending</option><option value="1st Revision"'+(s.r==='1st Revision'?' selected':'')+'>📘 1st Revision</option><option value="2nd Revision"'+(s.r==='2nd Revision'?' selected':'')+'>📗 2nd Revision</option><option value="PYQ Done"'+(s.r==='PYQ Done'?' selected':'')+'>⭐ Notes + PYQ</option></select></td><td style="text-align:center"><input type="checkbox" class="chk" '+(s.d?'checked':'')+' onchange="updSylD('+i+',this.checked)"></td></tr>';}).join("");document.getElementById("sylAvg").textContent="Overall: "+Math.round(sum/syl.length)+"%";}
+window.saveMainDrive=()=>{var u=document.getElementById("mainDriveInput").value.trim();if(!u)return alert("Paste Drive link!");mainDriveUrl=u;pushToCloud();alert("Drive Folder Link Saved!");};
+window.openMainDrive=()=>{if(mainDriveUrl)window.open(mainDriveUrl,"_blank","noopener,noreferrer");else{goTab("DOCS");alert("Pehle Drive folder link save karein!");}};
+window.cpTxt=(t,b)=>{if(!t||t==="-")return;navigator.clipboard.writeText(t).then(()=>{var o=b.textContent;b.textContent="✓";setTimeout(()=>b.textContent=o,1000);});};
+window.saveDocDetail=function(){var name=document.getElementById("dName").value.trim(),cert=document.getElementById("dCert").value.trim();if(!name||!cert)return alert("Document Name aur Certificate No. zaroor bharein!");var item={name,cert,dob:document.getElementById("dDob").value.trim()||"-",pass:document.getElementById("dPass").value.trim()||"-",pct:document.getElementById("dPct").value.trim()||"-",link:document.getElementById("dLink").value.trim()||""};var ei=document.getElementById("editDocIdx").value;if(ei!=="")docRecords[Number(ei)]=item;else docRecords.push(item);cancelDocEdit();renDocTable();pushToCloud();};
+window.editDocDetail=function(i){var d=docRecords[i];document.getElementById("editDocIdx").value=i;document.getElementById("dName").value=d.name;document.getElementById("dCert").value=d.cert;document.getElementById("dDob").value=d.dob==="-"?"":d.dob;document.getElementById("dPass").value=d.pass==="-"?"":d.pass;document.getElementById("dPct").value=d.pct==="-"?"":d.pct;document.getElementById("dLink").value=d.link||"";document.getElementById("docFormHead").textContent="✏️ Edit Document #"+(i+1);document.getElementById("saveDocBtn").textContent="Update";document.getElementById("cancelDocBtn").classList.remove("hid");};
+window.cancelDocEdit=function(){document.getElementById("editDocIdx").value="";document.getElementById("dName").value="";document.getElementById("dCert").value="";document.getElementById("dDob").value="";document.getElementById("dPass").value="";document.getElementById("dPct").value="";document.getElementById("dLink").value="";document.getElementById("docFormHead").textContent="📋 Add Serial-Wise Document Details (1-Tap Copy for Forms)";document.getElementById("saveDocBtn").textContent="+ Add Document Row";document.getElementById("cancelDocBtn").classList.add("hid");};
+window.delDocDetail=function(i){docRecords.splice(i,1);renDocTable();pushToCloud();};
+function renDocTable(){var b=document.getElementById("docTableBody");b.innerHTML=docRecords.length?docRecords.map((d,i)=>{var esc=s=>String(s||"").replace(/'/g,"\\'");return'<tr><td><b>'+(i+1)+'</b></td><td><b>'+d.name+'</b></td><td><span>'+d.cert+'</span>'+(d.cert!=="-"?'<button class="cp-btn" onclick="cpTxt(\''+esc(d.cert)+'\',this)">Copy</button>':'')+'</td><td><span>'+d.dob+'</span>'+(d.dob!=="-"?'<button class="cp-btn" onclick="cpTxt(\''+esc(d.dob)+'\',this)">Copy</button>':'')+'</td><td><span>'+d.pass+'</span>'+(d.pass!=="-"?'<button class="cp-btn" onclick="cpTxt(\''+esc(d.pass)+'\',this)">Copy</button>':'')+'</td><td><b>'+d.pct+'</b>'+(d.pct!=="-"?'<button class="cp-btn" onclick="cpTxt(\''+esc(d.pct)+'\',this)">Copy</button>':'')+'</td><td>'+(d.link?'<a href="'+d.link+'" target="_blank" rel="noopener noreferrer" class="btn b-br" style="padding:3px 7px;font-size:11px">PDF ↗</a>':'-')+'</td><td style="white-space:nowrap"><button onclick="editDocDetail('+i+')" class="btn b-lt" style="padding:3px 6px;font-size:11px">Edit</button> <button onclick="delDocDetail('+i+')" class="btn b-lt" style="padding:3px 6px;font-size:11px;color:#b91c1c">Del</button></td></tr>';}).join(""):'<tr><td colspan="8" style="text-align:center;padding:14px">No document added yet.</td></tr>';}
+window.dlDocCSV=function(){var c="Sr,Document,Certificate_No,DOB,Passing_Date,Percentage_CGPA,Drive_Link\n"+docRecords.map((d,i)=>(i+1)+',"'+d.name+'","'+d.cert+'","'+d.dob+'","'+d.pass+'","'+d.pct+'","'+(d.link||"")+'"').join("\n");var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([c],{type:"text/csv"}));a.download="EE_Documents_Serial_Data.csv";a.click();};
+window.expBk=function(){var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify({pr,mJobs,exs,syl,mainDriveUrl,docRecords,studyLogs})],{type:"application/json"}));a.download="Electrical_Career_Desk_Backup.json";a.click();};
+</script>
 </body>
 </html>
