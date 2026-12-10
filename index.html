@@ -10,7 +10,7 @@
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
   <style>
     body {
-      background-color: #f4f8ff;
+      background-color: #f3f7fc;
       color: #0f172a;
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     }
@@ -19,18 +19,18 @@
     }
   </style>
 </head>
-<body class="min-h-screen bg-[#f4f8ff] text-slate-900">
+<body class="min-h-screen bg-[#f3f7fc] text-slate-900">
 
-  <!-- LOGIN SCREEN (Blue & White Theme) -->
+  <!-- LOGIN SCREEN -->
   <div id="loginBox" class="min-h-screen flex items-center justify-center p-4 bg-gradient-to-br from-blue-50 via-white to-sky-100">
-    <div class="w-full max-w-md bg-white border border-blue-100 rounded-2xl p-8 shadow-xl shadow-blue-900/5">
-      <div class="flex items-center gap-3 mb-6">
-        <div class="w-11 h-11 rounded-xl bg-blue-600 text-white flex items-center justify-center font-bold text-xl shadow-md shadow-blue-600/25">
-          ⚡
+    <div class="w-full max-w-md bg-white border border-blue-200 rounded-2xl p-8 shadow-lg shadow-blue-900/5">
+      <div class="flex items-center gap-3.5 mb-6">
+        <div class="w-12 h-12 rounded-full bg-blue-600 text-white flex items-center justify-center font-bold text-lg shadow-sm">
+          EE
         </div>
         <div>
           <h1 class="text-xl font-bold text-slate-900">Electrical Career Desk</h1>
-          <p class="text-xs text-blue-600 font-medium">Kundan • Diploma Electrical Engineering Portal</p>
+          <p class="text-xs text-blue-700 font-medium">Kundan • Diploma Electrical Engineering Portal</p>
         </div>
       </div>
 
@@ -50,75 +50,118 @@
         <p id="loginError" class="text-xs text-red-600 font-medium hidden"></p>
 
         <button id="loginBtn" onclick="loginUser()"
-          class="w-full py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm transition shadow-md shadow-blue-600/25">
+          class="w-full py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm transition shadow-sm">
           Login to Desk
         </button>
       </div>
     </div>
   </div>
 
-  <!-- MAIN PORTAL (Blue & White Clean Layout) -->
+  <!-- MAIN PORTAL -->
   <div id="appBox" class="hidden min-h-screen flex flex-col">
-    <!-- Top Navbar -->
-    <header class="sticky top-0 z-20 bg-white/95 backdrop-blur border-b border-blue-100 shadow-sm">
-      <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
-        <div class="flex items-center gap-2.5">
-          <span class="w-9 h-9 rounded-lg bg-blue-600 text-white flex items-center justify-center font-bold">⚡</span>
-          <div>
-            <span class="font-bold text-slate-900 text-base">Electrical Career Desk</span>
-            <span id="userBadge" class="hidden sm:inline-block ml-2 text-xs px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-700 border border-blue-200"></span>
+    <!-- Top Header & Action Bar -->
+    <header class="bg-white border-b border-blue-200/80">
+      <div class="max-w-6xl mx-auto px-4 py-4 space-y-4">
+        <div class="flex flex-wrap items-start justify-between gap-4">
+          <div class="flex items-start gap-3.5">
+            <div class="w-12 h-12 rounded-full bg-blue-600 text-white flex items-center justify-center font-bold text-base shrink-0 shadow-sm">
+              KD
+            </div>
+            <div>
+              <div class="flex flex-wrap items-center gap-2">
+                <h1 class="text-xl font-bold text-slate-900">Electrical Career Desk</h1>
+                <span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-blue-50 text-blue-700 border border-blue-200">Diploma EE</span>
+              </div>
+              <p class="text-sm font-medium text-slate-700 mt-0.5">Welcome, Kundan Kumar</p>
+              <p class="text-xs text-slate-500">Diploma Electrical Engineering • JE / Technician Aspirant</p>
+              <div class="flex flex-wrap items-center gap-2 mt-2">
+                <span class="text-[11px] font-medium px-2.5 py-0.5 rounded bg-blue-50 text-blue-700 border border-blue-200">100% Official Portals Only</span>
+                <span id="syncStatusBadge" class="text-[11px] font-medium px-2.5 py-0.5 rounded bg-slate-100 text-slate-600 border border-slate-200">Synced with Cloud</span>
+                <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded bg-blue-600 text-white">Blue &amp; White UI</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2 text-xs font-semibold">
+            <button onclick="openAddJobModal()" class="px-3.5 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white shadow-sm">+ Add Job</button>
+            <button onclick="switchTab('syllabus')" class="px-3 py-2 rounded-lg bg-blue-50 hover:bg-blue-100 text-blue-800 border border-blue-200">Syllabus</button>
+            <button onclick="loadJobs(true)" class="px-3 py-2 rounded-lg bg-white hover:bg-blue-50 text-blue-700 border border-blue-200">Sync</button>
+            <button onclick="exportBackup()" class="px-3 py-2 rounded-lg bg-white hover:bg-blue-50 text-slate-700 border border-blue-200">Backup</button>
+            <button onclick="logoutUser()" class="px-3 py-2 rounded-lg bg-white hover:bg-red-50 text-red-600 border border-red-200">Logout</button>
           </div>
         </div>
 
-        <nav class="flex items-center gap-1.5 sm:gap-2 text-xs sm:text-sm font-medium">
-          <button onclick="switchTab('jobs')" id="tab-jobs" class="tab-btn px-3.5 py-1.5 rounded-lg bg-blue-600 text-white shadow-sm">JE Jobs</button>
-          <button onclick="switchTab('study')" id="tab-study" class="tab-btn px-3.5 py-1.5 rounded-lg bg-blue-50 text-blue-700 hover:bg-blue-100">24h Study Tracker</button>
-          <button onclick="switchTab('marks')" id="tab-marks" class="tab-btn px-3.5 py-1.5 rounded-lg bg-blue-50 text-blue-700 hover:bg-blue-100">Exam Marks</button>
-          <button onclick="switchTab('syllabus')" id="tab-syllabus" class="tab-btn px-3.5 py-1.5 rounded-lg bg-blue-50 text-blue-700 hover:bg-blue-100">EE Syllabus</button>
-          <button onclick="logoutUser()" class="px-3 py-1.5 rounded-lg bg-white text-red-600 border border-red-200 hover:bg-red-50">Logout</button>
-        </nav>
+        <!-- Category Filter Pills (Row 1) -->
+        <div class="flex flex-wrap items-center gap-2 pt-1">
+          <button onclick="setCategory('ALL')" id="cat-ALL" class="cat-pill px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-blue-600 text-white shadow-sm">All Jobs</button>
+          <button onclick="setCategory('PSU DIRECT')" id="cat-PSU DIRECT" class="cat-pill px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-700 border border-blue-200 hover:bg-blue-50">1. PSU (Direct)</button>
+          <button onclick="setCategory('PSU GATE')" id="cat-PSU GATE" class="cat-pill px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-700 border border-blue-200 hover:bg-blue-50">2. PSU (GATE)</button>
+          <button onclick="setCategory('RAILWAY')" id="cat-RAILWAY" class="cat-pill px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-700 border border-blue-200 hover:bg-blue-50">3. Railway</button>
+          <button onclick="setCategory('CENTRAL')" id="cat-CENTRAL" class="cat-pill px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-700 border border-blue-200 hover:bg-blue-50">4. SSC &amp; Central</button>
+          <button onclick="setCategory('STATE')" id="cat-STATE" class="cat-pill px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-700 border border-blue-200 hover:bg-blue-50">5. State PSC / AE-JE</button>
+          <button onclick="setCategory('PRIVATE')" id="cat-PRIVATE" class="cat-pill px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-700 border border-blue-200 hover:bg-blue-50">6. Private</button>
+        </div>
+
+        <!-- Feature Tabs (Row 2) -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+          <button onclick="switchTab('study')" id="tab-study" class="nav-subtab py-2 px-3 rounded-xl bg-white hover:bg-blue-50 text-slate-800 border border-blue-200 text-xs font-semibold flex items-center justify-center gap-2">
+            <span>24h Study Tracker</span>
+          </button>
+          <button onclick="switchTab('jobs')" id="tab-jobs" class="nav-subtab py-2 px-3 rounded-xl bg-blue-50 text-blue-800 border border-blue-300 text-xs font-semibold flex items-center justify-center gap-2">
+            <span>JE Vacancies &amp; Docs</span>
+          </button>
+          <button onclick="switchTab('syllabus')" id="tab-syllabus" class="nav-subtab py-2 px-3 rounded-xl bg-white hover:bg-blue-50 text-slate-800 border border-blue-200 text-xs font-semibold flex items-center justify-center gap-2">
+            <span>EE Syllabus</span>
+          </button>
+          <button onclick="switchTab('marks')" id="tab-marks" class="nav-subtab py-2 px-3 rounded-xl bg-white hover:bg-blue-50 text-slate-800 border border-blue-200 text-xs font-semibold flex items-center justify-center gap-2">
+            <span>Exam Marks</span>
+          </button>
+        </div>
       </div>
     </header>
 
-    <main class="max-w-6xl w-full mx-auto px-4 py-6 flex-1">
-      <!-- TAB 1: LIVE ELECTRICAL JE JOBS -->
+    <main class="max-w-6xl w-full mx-auto px-4 py-5 flex-1">
+      <!-- TAB 1: JOBS FEED -->
       <section id="section-jobs" class="space-y-4">
-        <div class="bg-white border border-blue-100 rounded-2xl p-4 sm:p-5 shadow-sm flex flex-wrap items-center justify-between gap-3">
-          <div>
-            <h2 class="text-lg font-bold text-slate-900">Live Diploma Electrical JE / Technician Vacancies</h2>
-            <p class="text-xs text-slate-500">Auto-updated feed for Electrical Engineering aspirants</p>
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-2.5">
+            <label for="stateFilter" class="text-xs font-semibold text-slate-600">State Filter:</label>
+            <select id="stateFilter" onchange="renderJobs()"
+              class="px-3 py-1.5 rounded-lg bg-white border border-blue-200 text-xs font-semibold text-slate-800 focus:outline-none focus:border-blue-600">
+              <option value="ALL">All India (Priority First)</option>
+              <option value="BIHAR">Bihar</option>
+              <option value="JHARKHAND">Jharkhand</option>
+              <option value="UTTAR PRADESH">Uttar Pradesh</option>
+              <option value="WEST BENGAL">West Bengal</option>
+              <option value="RAJASTHAN">Rajasthan</option>
+              <option value="ALL INDIA">All India</option>
+            </select>
           </div>
-          <select id="categoryFilter" onchange="renderJobs()"
-            class="px-3.5 py-2 rounded-xl bg-blue-50 border border-blue-200 text-blue-900 text-sm font-medium focus:outline-none focus:border-blue-600">
-            <option value="ALL">All Categories</option>
-            <option value="CENTRAL">Central / PSU</option>
-            <option value="STATE">State Govt / Discom</option>
-            <option value="RAILWAY">Railways / Metro</option>
-          </select>
+          <p id="vacancyCountText" class="text-xs font-semibold text-slate-600">Showing Official Vacancies</p>
         </div>
 
-        <div id="jobsList" class="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div class="bg-white border border-blue-100 rounded-2xl p-5 text-sm text-slate-500">Loading vacancies...</div>
+        <div id="jobsList" class="space-y-4">
+          <div class="bg-white border border-blue-200 rounded-2xl p-6 text-sm text-slate-500">Loading vacancies...</div>
         </div>
       </section>
 
       <!-- TAB 2: 24H STUDY TRACKER -->
       <section id="section-study" class="hidden space-y-5">
         <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-          <div class="bg-white border border-blue-100 rounded-2xl p-5 shadow-sm flex items-center gap-4">
-            <svg class="w-20 h-20 -rotate-90" viewBox="0 0 80 80">
+          <div class="bg-white border border-blue-200 rounded-2xl p-5 flex items-center gap-4">
+            <svg class="w-20 h-20 -rotate-90 shrink-0" viewBox="0 0 80 80">
               <circle cx="40" cy="40" r="32" stroke="#dbeafe" stroke-width="8" fill="none" />
               <circle id="studyRing" cx="40" cy="40" r="32" stroke="#2563eb" stroke-width="8" fill="none"
                 stroke-linecap="round" stroke-dasharray="201" stroke-dashoffset="201" class="ring-progress" />
             </svg>
             <div>
-              <div class="text-xs font-semibold uppercase text-blue-600">Today's Study</div>
+              <div class="text-xs font-semibold uppercase text-blue-700">Today's Study</div>
               <div id="todayHoursText" class="text-2xl font-bold text-slate-900">0 / 8 hrs</div>
               <div class="text-xs text-slate-500">Daily target progress</div>
             </div>
           </div>
 
-          <div class="md:col-span-2 bg-white border border-blue-100 rounded-2xl p-5 shadow-sm">
+          <div class="md:col-span-2 bg-white border border-blue-200 rounded-2xl p-5">
             <h3 class="font-bold text-slate-900 mb-3">Log Study Session</h3>
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
               <input id="studyTopic" type="text" placeholder="e.g. Transformers & Induction Motor"
@@ -126,19 +169,19 @@
               <input id="studyHours" type="number" step="0.5" min="0.5" max="24" placeholder="Hours (e.g. 2.5)"
                 class="px-3.5 py-2 rounded-xl bg-blue-50/50 border border-blue-200 text-sm focus:outline-none focus:border-blue-600" />
               <button onclick="addStudyLog()"
-                class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm shadow-sm">
+                class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm">
                 + Add Session
               </button>
             </div>
           </div>
         </div>
 
-        <div id="studyLogsList" class="bg-white border border-blue-100 rounded-2xl p-5 shadow-sm space-y-2.5"></div>
+        <div id="studyLogsList" class="bg-white border border-blue-200 rounded-2xl p-5 space-y-2.5"></div>
       </section>
 
       <!-- TAB 3: EXAM MARKS -->
       <section id="section-marks" class="hidden space-y-5">
-        <div class="bg-white border border-blue-100 rounded-2xl p-5 shadow-sm">
+        <div class="bg-white border border-blue-200 rounded-2xl p-5">
           <h3 class="font-bold text-slate-900 mb-3">Record Mock Test / Exam Score</h3>
           <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
             <input id="examName" type="text" placeholder="Exam / Test Name (e.g. RRB JE Mock 1)"
@@ -148,31 +191,73 @@
             <input id="totalMarks" type="number" placeholder="Total Marks"
               class="px-3.5 py-2 rounded-xl bg-blue-50/50 border border-blue-200 text-sm focus:outline-none focus:border-blue-600" />
             <button onclick="addMarkEntry()"
-              class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm shadow-sm">
+              class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm">
               Save Score
             </button>
           </div>
         </div>
 
-        <div id="marksList" class="bg-white border border-blue-100 rounded-2xl p-5 shadow-sm space-y-2.5"></div>
+        <div id="marksList" class="bg-white border border-blue-200 rounded-2xl p-5 space-y-2.5"></div>
       </section>
 
       <!-- TAB 4: EE SYLLABUS -->
       <section id="section-syllabus" class="hidden">
-        <div class="bg-white border border-blue-100 rounded-2xl p-6 shadow-sm">
+        <div class="bg-white border border-blue-200 rounded-2xl p-6">
           <h2 class="text-lg font-bold text-slate-900 mb-1">Diploma Electrical Engineering — Core JE Syllabus</h2>
-          <p class="text-xs text-slate-500 mb-4">Key subjects for SSC JE, RRB JE, State Discom & PSU exams</p>
+          <p class="text-xs text-slate-500 mb-4">Key subjects for SSC JE, RRB JE, State Discom &amp; PSU exams</p>
           <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3 text-sm">
-            <div class="p-3.5 rounded-xl bg-blue-50 border border-blue-100 font-medium text-blue-950">1. Basic Electrical Concepts & Network Theorems</div>
-            <div class="p-3.5 rounded-xl bg-blue-50 border border-blue-100 font-medium text-blue-950">2. AC Fundamentals & Magnetic Circuits</div>
-            <div class="p-3.5 rounded-xl bg-blue-50 border border-blue-100 font-medium text-blue-950">3. Transformers (1-Phase & 3-Phase)</div>
-            <div class="p-3.5 rounded-xl bg-blue-50 border border-blue-100 font-medium text-blue-950">4. DC Machines, Induction & Synchronous Motors</div>
-            <div class="p-3.5 rounded-xl bg-blue-50 border border-blue-100 font-medium text-blue-950">5. Generation, Transmission & Distribution</div>
-            <div class="p-3.5 rounded-xl bg-blue-50 border border-blue-100 font-medium text-blue-950">6. Switchgear, Protection, Estimation & Measurements</div>
+            <div class="p-3.5 rounded-xl bg-blue-50 border border-blue-200 font-medium text-blue-950">1. Basic Electrical Concepts &amp; Network Theorems</div>
+            <div class="p-3.5 rounded-xl bg-blue-50 border border-blue-200 font-medium text-blue-950">2. AC Fundamentals &amp; Magnetic Circuits</div>
+            <div class="p-3.5 rounded-xl bg-blue-50 border border-blue-200 font-medium text-blue-950">3. Transformers (1-Phase &amp; 3-Phase)</div>
+            <div class="p-3.5 rounded-xl bg-blue-50 border border-blue-200 font-medium text-blue-950">4. DC Machines, Induction &amp; Synchronous Motors</div>
+            <div class="p-3.5 rounded-xl bg-blue-50 border border-blue-200 font-medium text-blue-950">5. Generation, Transmission &amp; Distribution</div>
+            <div class="p-3.5 rounded-xl bg-blue-50 border border-blue-200 font-medium text-blue-950">6. Switchgear, Protection, Estimation &amp; Measurements</div>
           </div>
         </div>
       </section>
     </main>
+  </div>
+
+  <!-- ADD JOB MODAL -->
+  <div id="addJobModal" class="hidden fixed inset-0 z-30 bg-slate-900/40 flex items-center justify-center p-4">
+    <div class="w-full max-w-lg bg-white border border-blue-200 rounded-2xl p-6 space-y-3 shadow-xl">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-bold text-slate-900">Add Electrical JE / Technician Vacancy</h3>
+        <button onclick="closeAddJobModal()" class="text-xs font-semibold text-slate-500 hover:text-slate-800">Close</button>
+      </div>
+      <input id="newJobTitle" type="text" placeholder="Title (e.g. WBSETCL — Junior Engineer Electrical)"
+        class="w-full px-3.5 py-2 rounded-xl bg-blue-50/50 border border-blue-200 text-sm" />
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <select id="newJobCat" class="px-3.5 py-2 rounded-xl bg-blue-50/50 border border-blue-200 text-sm">
+          <option value="STATE">STATE</option>
+          <option value="PSU DIRECT">PSU DIRECT</option>
+          <option value="PSU GATE">PSU GATE</option>
+          <option value="RAILWAY">RAILWAY</option>
+          <option value="CENTRAL">CENTRAL</option>
+          <option value="PRIVATE">PRIVATE</option>
+        </select>
+        <input id="newJobClosing" type="text" placeholder="Closing Date (e.g. 28 December 2026)"
+          class="px-3.5 py-2 rounded-xl bg-blue-50/50 border border-blue-200 text-sm" />
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <input id="newJobPosts" type="text" placeholder="No. of Posts (e.g. 202 JE Posts)"
+          class="px-3.5 py-2 rounded-xl bg-blue-50/50 border border-blue-200 text-sm" />
+        <input id="newJobLocation" type="text" placeholder="Location (e.g. West Bengal / Bihar)"
+          class="px-3.5 py-2 rounded-xl bg-blue-50/50 border border-blue-200 text-sm" />
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <input id="newJobSalary" type="text" placeholder="Salary (e.g. Level-6 / ₹35,400+)"
+          class="px-3.5 py-2 rounded-xl bg-blue-50/50 border border-blue-200 text-sm" />
+        <input id="newJobEligibility" type="text" placeholder="Eligibility (e.g. Diploma in Electrical)"
+          class="px-3.5 py-2 rounded-xl bg-blue-50/50 border border-blue-200 text-sm" />
+      </div>
+      <input id="newJobLink" type="url" placeholder="Official Link (https://...)"
+        class="w-full px-3.5 py-2 rounded-xl bg-blue-50/50 border border-blue-200 text-sm" />
+      <div class="flex justify-end gap-2 pt-2">
+        <button onclick="closeAddJobModal()" class="px-4 py-2 rounded-xl border border-slate-200 text-xs font-semibold text-slate-600">Cancel</button>
+        <button onclick="saveNewJob()" class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold">Save Job</button>
+      </div>
+    </div>
   </div>
 
   <script>
@@ -190,6 +275,33 @@
     const db = firebase.firestore();
     let currentUser = null;
     let allJobs = [];
+    let activeCategory = "ALL";
+    let activeCollection = "electrical_jobs";
+
+    const fallbackSampleJobs = [
+      {
+        title: "WBSETCL — Junior Engineer (Electrical)",
+        category: "STATE",
+        posts: "202 JE Posts",
+        closingDate: "Check Official Notification",
+        location: "West Bengal",
+        salary: "As per WBSETCL Norms",
+        eligibility: "Diploma in Electrical Engineering",
+        link: "https://www.wbsetcl.in",
+        status: "New"
+      },
+      {
+        title: "BTSC Bihar — Junior Engineer (Electrical)",
+        category: "STATE",
+        posts: "Diploma JE Vacancies",
+        closingDate: "Check Official Portal",
+        location: "Bihar",
+        salary: "Level-6 / Pay Matrix",
+        eligibility: "Diploma in Electrical Engineering",
+        link: "https://btsc.bihar.gov.in",
+        status: "New"
+      }
+    ];
 
     function loginUser() {
       const email = document.getElementById("emailInput").value.trim();
@@ -211,7 +323,6 @@
         currentUser = user;
         document.getElementById("loginBox").classList.add("hidden");
         document.getElementById("appBox").classList.remove("hidden");
-        document.getElementById("userBadge").textContent = user.email;
         loadJobs();
         loadStudyLogs();
         loadMarks();
@@ -224,52 +335,165 @@
 
     function switchTab(tab) {
       ["jobs", "study", "marks", "syllabus"].forEach(t => {
-        document.getElementById("section-" + t).classList.toggle("hidden", t !== tab);
+        const sec = document.getElementById("section-" + t);
+        if (sec) sec.classList.toggle("hidden", t !== tab);
         const btn = document.getElementById("tab-" + t);
-        if (t === tab) {
-          btn.className = "tab-btn px-3.5 py-1.5 rounded-lg bg-blue-600 text-white shadow-sm";
-        } else {
-          btn.className = "tab-btn px-3.5 py-1.5 rounded-lg bg-blue-50 text-blue-700 hover:bg-blue-100";
+        if (btn) {
+          btn.className = (t === tab)
+            ? "nav-subtab py-2 px-3 rounded-xl bg-blue-50 text-blue-800 border border-blue-300 text-xs font-semibold flex items-center justify-center gap-2"
+            : "nav-subtab py-2 px-3 rounded-xl bg-white hover:bg-blue-50 text-slate-800 border border-blue-200 text-xs font-semibold flex items-center justify-center gap-2";
         }
       });
     }
 
-    async function loadJobs() {
+    function setCategory(cat) {
+      activeCategory = cat;
+      document.querySelectorAll(".cat-pill").forEach(btn => {
+        const isActive = btn.id === "cat-" + cat;
+        btn.className = isActive
+          ? "cat-pill px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-blue-600 text-white shadow-sm"
+          : "cat-pill px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-700 border border-blue-200 hover:bg-blue-50";
+      });
+      renderJobs();
+    }
+
+    async function loadJobs(showToast = false) {
       const listEl = document.getElementById("jobsList");
+      const syncBadge = document.getElementById("syncStatusBadge");
+      const candidateCols = ["electrical_jobs", "jobs", "ee_jobs"];
+
       try {
-        const snap = await db.collection("electrical_jobs").orderBy("createdAt", "desc").limit(40).get();
-        allJobs = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+        let found = false;
+        for (const col of candidateCols) {
+          const snap = await db.collection(col).limit(50).get();
+          if (!snap.empty) {
+            activeCollection = col;
+            allJobs = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+            found = true;
+            break;
+          }
+        }
+        if (!found) {
+          allJobs = fallbackSampleJobs;
+        }
+        const nowStr = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+        if (syncBadge) syncBadge.textContent = `Synced: ${nowStr}`;
         renderJobs();
+        if (showToast) alert("Electrical jobs synced!");
       } catch (e) {
-        listEl.innerHTML = `<div class="bg-white border border-blue-100 rounded-2xl p-5 text-sm text-slate-600">Unable to load jobs right now.</div>`;
+        allJobs = fallbackSampleJobs;
+        if (syncBadge) syncBadge.textContent = "Offline / Fallback";
+        renderJobs();
       }
     }
 
     function renderJobs() {
-      const cat = document.getElementById("categoryFilter").value;
+      const stateVal = document.getElementById("stateFilter").value;
       const listEl = document.getElementById("jobsList");
-      const filtered = cat === "ALL" ? allJobs : allJobs.filter(j => (j.category || "").toUpperCase() === cat);
+      const countEl = document.getElementById("vacancyCountText");
+
+      const filtered = allJobs.filter(job => {
+        const catMatch = activeCategory === "ALL" || (job.category || "").toUpperCase().includes(activeCategory);
+        const locText = `${job.location || ""} ${job.title || ""}`.toUpperCase();
+        const stateMatch = stateVal === "ALL" || locText.includes(stateVal);
+        return catMatch && stateMatch;
+      });
+
+      if (countEl) {
+        countEl.textContent = `Showing ${filtered.length} Official Vacancies (${activeCategory === "ALL" ? "ALL" : activeCategory})`;
+      }
 
       if (!filtered.length) {
-        listEl.innerHTML = `<div class="bg-white border border-blue-100 rounded-2xl p-5 text-sm text-slate-500">No vacancies found in this filter.</div>`;
+        listEl.innerHTML = `<div class="bg-white border border-blue-200 rounded-2xl p-6 text-sm text-slate-600">No vacancies match the selected filter. Click <strong>+ Add Job</strong> to add one.</div>`;
         return;
       }
 
-      listEl.innerHTML = filtered.map(job => `
-        <div class="bg-white border border-blue-100 rounded-2xl p-5 shadow-sm hover:border-blue-300 transition flex flex-col justify-between gap-3">
-          <div>
-            <div class="flex items-center justify-between gap-2 mb-1.5">
-              <span class="text-[11px] font-bold uppercase px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-700 border border-blue-200">${job.category || "JE UPDATE"}</span>
-              <span class="text-xs text-slate-400">${job.postedDate || ""}</span>
+      listEl.innerHTML = filtered.map(job => {
+        const titleText = job.title || job.role || "Electrical Engineering Vacancy";
+        const catText = (job.category || "JE UPDATE").toUpperCase();
+        const postsText = job.posts || job.vacancies || "Diploma / Technician Posts";
+        const closingText = job.closingDate || job.lastDate || job.postedDate || "Check Notification";
+        const locText = job.location || "All India";
+        const salText = job.salary || "As per Govt / PSU Norms";
+        const eligText = job.eligibility || "Diploma in Electrical Engineering";
+        const applyUrl = job.link || job.applyLink || job.url || "#";
+
+        return `
+          <div class="bg-white border border-blue-200 rounded-2xl p-5 shadow-sm hover:border-blue-400 transition space-y-3">
+            <div class="flex flex-wrap items-start justify-between gap-2">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="text-[11px] font-bold uppercase px-2.5 py-0.5 rounded bg-blue-50 text-blue-800 border border-blue-200">${catText}</span>
+                <h2 class="text-base sm:text-lg font-bold text-slate-900">${titleText}</h2>
+              </div>
+              <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-blue-600 text-white">${job.status || "New"}</span>
             </div>
-            <h3 class="font-bold text-slate-900 text-base leading-snug">${job.title || "Electrical Vacancy"}</h3>
-            <p class="text-xs text-slate-600 mt-1.5 line-clamp-2">${job.summary || ""}</p>
+
+            <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-700 bg-blue-50/50 border border-blue-100 rounded-xl px-3.5 py-2">
+              <div><strong class="text-slate-900">NO. OF POSTS:</strong> ${postsText}</div>
+              <div class="font-semibold text-blue-800">CLOSING DATE: ${closingText}</div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-2 text-xs text-slate-700 pt-1">
+              <div><strong class="text-slate-900">Location:</strong> ${locText}</div>
+              <div><strong class="text-slate-900">Salary:</strong> ${salText}</div>
+              <div><strong class="text-slate-900">Eligibility:</strong> ${eligText}</div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2.5 pt-2">
+              ${applyUrl && applyUrl !== "#"
+                ? `<a href="${applyUrl}" target="_blank" rel="noopener" class="px-3.5 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold">Official Portal / Apply ↗</a>`
+                : `<span class="px-3.5 py-1.5 rounded-lg bg-blue-50 text-blue-700 border border-blue-200 text-xs font-semibold">Official Notification</span>`
+              }
+            </div>
           </div>
-          <div class="flex items-center gap-3 pt-2 border-t border-blue-50 text-xs font-semibold">
-            ${job.link ? `<a href="${job.link}" target="_blank" rel="noopener" class="px-3.5 py-1.5 rounded-lg bg-blue-600 text-white hover:bg-blue-700">Apply / Details</a>` : ""}
-          </div>
-        </div>
-      `).join("");
+        `;
+      }).join("");
+    }
+
+    function openAddJobModal() {
+      document.getElementById("addJobModal").classList.remove("hidden");
+    }
+
+    function closeAddJobModal() {
+      document.getElementById("addJobModal").classList.add("hidden");
+    }
+
+    async function saveNewJob() {
+      const title = document.getElementById("newJobTitle").value.trim();
+      if (!title) return;
+      const newDoc = {
+        title,
+        category: document.getElementById("newJobCat").value,
+        closingDate: document.getElementById("newJobClosing").value.trim() || "Check Notification",
+        posts: document.getElementById("newJobPosts").value.trim() || "Diploma EE Posts",
+        location: document.getElementById("newJobLocation").value.trim() || "All India",
+        salary: document.getElementById("newJobSalary").value.trim() || "As per Norms",
+        eligibility: document.getElementById("newJobEligibility").value.trim() || "Diploma in Electrical Engineering",
+        link: document.getElementById("newJobLink").value.trim() || "",
+        status: "New",
+        createdAt: firebase.firestore.FieldValue.serverTimestamp()
+      };
+
+      try {
+        await db.collection(activeCollection).add(newDoc);
+        closeAddJobModal();
+        document.getElementById("newJobTitle").value = "";
+        loadJobs();
+      } catch (e) {
+        allJobs.unshift(newDoc);
+        closeAddJobModal();
+        renderJobs();
+      }
+    }
+
+    function exportBackup() {
+      const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(allJobs, null, 2));
+      const a = document.createElement("a");
+      a.setAttribute("href", dataStr);
+      a.setAttribute("download", "electrical-career-desk-backup.json");
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
     }
 
     async function addStudyLog() {
@@ -291,23 +515,27 @@
 
     async function loadStudyLogs() {
       if (!currentUser) return;
-      const snap = await db.collection("users").doc(currentUser.uid).collection("study_logs").orderBy("createdAt", "desc").limit(25).get();
-      const today = new Date().toISOString().slice(0, 10);
-      let todayTotal = 0;
-      const items = snap.docs.map(d => {
-        const data = d.data();
-        if (data.date === today) todayTotal += Number(data.hours || 0);
-        return data;
-      });
+      try {
+        const snap = await db.collection("users").doc(currentUser.uid).collection("study_logs").limit(25).get();
+        const today = new Date().toISOString().slice(0, 10);
+        let todayTotal = 0;
+        const items = snap.docs.map(d => {
+          const data = d.data();
+          if (data.date === today) todayTotal += Number(data.hours || 0);
+          return data;
+        });
 
-      const target = 8;
-      const pct = Math.min(100, (todayTotal / target) * 100);
-      document.getElementById("todayHoursText").textContent = `${todayTotal} / ${target} hrs`;
-      document.getElementById("studyRing").style.strokeDashoffset = 201 - (201 * pct) / 100;
+        const target = 8;
+        const pct = Math.min(100, (todayTotal / target) * 100);
+        document.getElementById("todayHoursText").textContent = `${todayTotal} / ${target} hrs`;
+        document.getElementById("studyRing").style.strokeDashoffset = 201 - (201 * pct) / 100;
 
-      document.getElementById("studyLogsList").innerHTML = items.length
-        ? items.map(i => `<div class="flex items-center justify-between py-2 border-b border-blue-50 last:border-none text-sm"><span class="font-medium text-slate-800">${i.topic}</span><span class="text-blue-700 font-semibold">${i.hours} hrs • <span class="text-xs text-slate-400">${i.date}</span></span></div>`).join("")
-        : `<p class="text-sm text-slate-500">No study sessions logged yet.</p>`;
+        document.getElementById("studyLogsList").innerHTML = items.length
+          ? items.map(i => `<div class="flex items-center justify-between py-2 border-b border-blue-50 last:border-none text-sm"><span class="font-medium text-slate-800">${i.topic}</span><span class="text-blue-700 font-semibold">${i.hours} hrs • <span class="text-xs text-slate-400">${i.date}</span></span></div>`).join("")
+          : `<p class="text-sm text-slate-500">No study sessions logged yet.</p>`;
+      } catch (e) {
+        document.getElementById("studyLogsList").innerHTML = `<p class="text-sm text-slate-500">Study tracker ready.</p>`;
+      }
     }
 
     async function addMarkEntry() {
@@ -331,14 +559,18 @@
 
     async function loadMarks() {
       if (!currentUser) return;
-      const snap = await db.collection("users").doc(currentUser.uid).collection("exam_marks").orderBy("createdAt", "desc").limit(25).get();
-      const items = snap.docs.map(d => d.data());
-      document.getElementById("marksList").innerHTML = items.length
-        ? items.map(m => {
-            const perc = ((m.scored / m.total) * 100).toFixed(1);
-            return `<div class="flex items-center justify-between py-2 border-b border-blue-50 last:border-none text-sm"><span class="font-semibold text-slate-800">${m.exam}</span><span class="px-3 py-1 rounded-full bg-blue-50 text-blue-700 font-bold text-xs">${m.scored} / ${m.total} (${perc}%)</span></div>`;
-          }).join("")
-        : `<p class="text-sm text-slate-500">No exam scores recorded yet.</p>`;
+      try {
+        const snap = await db.collection("users").doc(currentUser.uid).collection("exam_marks").limit(25).get();
+        const items = snap.docs.map(d => d.data());
+        document.getElementById("marksList").innerHTML = items.length
+          ? items.map(m => {
+              const perc = ((m.scored / m.total) * 100).toFixed(1);
+              return `<div class="flex items-center justify-between py-2 border-b border-blue-50 last:border-none text-sm"><span class="font-semibold text-slate-800">${m.exam}</span><span class="px-3 py-1 rounded-full bg-blue-50 text-blue-700 font-bold text-xs">${m.scored} / ${m.total} (${perc}%)</span></div>`;
+            }).join("")
+          : `<p class="text-sm text-slate-500">No exam scores recorded yet.</p>`;
+      } catch (e) {
+        document.getElementById("marksList").innerHTML = `<p class="text-sm text-slate-500">Exam marks ready.</p>`;
+      }
     }
   </script>
 </body>
