@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Electrical Career Desk — Kundan (2024 Diploma)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+  <style>
+    body { background: #0b1120; color: #e2e8f0; font-family: system-ui, -apple-system, sans-serif; }
+    .ring-circle { transition: stroke-dashoffset 0.5s ease; transform: rotate(-90deg); transform-origin: 50% 50%; }
+  </style>
+</head>
+<body class="min-h-screen">
+
+  <!-- LOGIN SCREEN -->
+  <div id="loginBox" class="min-h-screen flex items-center justify-center p-4">
+    <div class="w-full max-w-md bg-slate-900 border border-slate-800 rounded-2xl p-6 shadow-xl">
+      <div class="flex items-center gap-3 mb-4">
+        <div class="w-10 h-10 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center font-bold text-lg">⚡</div>
+        <div>
+          <h1 class="text-xl font-bold text-white">Electrical Career Desk</h1>
+          <p class="text-xs text-slate-400">Kundan • 2024 Electrical Engineering Portal</p>
+        </div>
+      </div>
+      <form id="loginForm" class="space-y-4">
+        <div>
+          <label class="block text-xs text-slate-400 mb-1">Email ID</label>
+          <input id="email" type="email" value="kk9117525181@gmail.com" required class="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-white text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs text-slate-400 mb-1">Password</label>
+          <input id="password" type="password" placeholder="Enter Firebase Password" required class="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-white text-sm" />
+        </div>
+        <p id="loginErr" class="text-xs text-rose-400 hidden"></p>
+        <button type="submit" class="w-full py-2.5 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-semibold text-sm">Login to Desk</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MAIN PORTAL -->
+  <div id="appBox" class="hidden max-w-6xl mx-auto p-4 md:p-6 space-y-6">
+    <header class="flex flex-wrap items-center justify-between gap-4 bg-slate-900 border border-slate-800 rounded-2xl p-4">
+      <div>
+        <h1 class="text-xl font-bold text-white flex items-center gap-2">⚡ Electrical Career Desk</h1>
+        <p id="userBadge" class="text-xs text-slate-400"></p>
+      </div>
+      <div class="flex gap-2">
+        <button onclick="showTab('jobs')" class="tab-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-emerald-500 text-slate-950" data-tab="jobs">JE Jobs</button>
+        <button onclick="showTab('study')" class="tab-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-800 text-slate-300" data-tab="study">24h Study Tracker</button>
+        <button onclick="showTab('marks')" class="tab-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-800 text-slate-300" data-tab="marks">Exam Marks</button>
+        <button onclick="showTab('syllabus')" class="tab-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-800 text-slate-300" data-tab="syllabus">EE Syllabus</button>
+        <button onclick="logout()" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-rose-500/20 text-rose-400">Logout</button>
+      </div>
+    </header>
+
+    <!-- TAB 1: AUTO ELECTRICAL JE JOBS -->
+    <section id="tab-jobs" class="tab-panel space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2 bg-slate-900 border border-slate-800 rounded-xl p-4">
+        <div>
+          <h2 class="font-semibold text-white">Live Diploma Electrical JE / Technician Vacancies</h2>
+          <p id="jobsUpdated" class="text-xs text-slate-400">Loading latest jobs...</p>
+        </div>
+        <select id="catFilter" onchange="renderJobs()" class="px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-xs text-white">
+          <option value="ALL">All Categories</option>
+          <option value="PSU-DIRECT">PSU Direct (PGCIL/NTPC/BHEL)</option>
+          <option value="RAILWAY">Railway (RRB JE/ALP/Tech)</option>
+          <option value="SSC">SSC JE</option>
+          <option value="STATE">State Power (BSPHCL/UPPCL)</option>
+        </select>
+      </div>
+      <div id="jobsList" class="grid md:grid-cols-2 gap-4"></div>
+    </section>
+
+    <!-- TAB 2: 24-HOUR GREEN RING STUDY TRACKER -->
+    <section id="tab-study" class="tab-panel hidden grid md:grid-cols-3 gap-6">
+      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 flex flex-col items-center justify-center">
+        <div class="relative w-44 h-44">
+          <svg class="w-44 h-44" viewBox="0 0 120 120">
+            <circle cx="60" cy="60" r="52" stroke="#1e293b" stroke-width="10" fill="none" />
+            <circle id="studyRing" class="ring-circle" cx="60" cy="60" r="52" stroke="#10b981" stroke-width="10" stroke-linecap="round" fill="none" stroke-dasharray="326.7" stroke-dashoffset="326.7" />
+          </svg>
+          <div class="absolute inset-0 flex flex-col items-center justify-center">
+            <span id="totalHoursText" class="text-2xl font-bold text-emerald-400">0.0h</span>
+            <span class="text-xs text-slate-400">of 24h Goal</span>
+          </div>
+        </div>
+        <p class="text-xs text-slate-400 mt-3 text-center">Daily Electrical Prep Progress</p>
+      </div>
+      <div class="md:col-span-2 bg-slate-900 border border-slate-800 rounded-2xl p-6 space-y-4">
+        <h3 class="font-semibold text-white">Log Today's Study Session</h3>
+        <div class="grid sm:grid-cols-3 gap-3">
+          <select id="studySubject" class="px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-sm">
+            <option>Basic Electrical & Circuits</option>
+            <option>Electrical Machines</option>
+            <option>Power Systems</option>
+            <option>Measurement & Instrumentation</option>
+            <option>Basic Electronics</option>
+            <option>Reasoning & General Awareness</option>
+          </select>
+          <input id="studyHours" type="number" step="0.5" min="0.5" max="24" placeholder="Hours (e.g. 2.5)" class="px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-sm" />
+          <button onclick="addStudyLog()" class="py-2 rounded-lg bg-emerald-500 text-slate-950 font-semibold text-sm">+ Add Log</button>
+        </div>
+        <div id="studyLogs" class="space-y-2 max-h-64 overflow-y-auto"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: EXAM MARKS TRACKER -->
+    <section id="tab-marks" class="tab-panel hidden bg-slate-900 border border-slate-800 rounded-2xl p-6 space-y-4">
+      <h3 class="font-semibold text-white">Mock Test & CBT Exam Marks</h3>
+      <div class="grid sm:grid-cols-4 gap-3">
+        <input id="examName" placeholder="Exam (e.g. BSPHCL Mock 1)" class="px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-sm" />
+        <input id="examScore" type="number" placeholder="Marks Obtained" class="px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-sm" />
+        <input id="examTotal" type="number" placeholder="Total Marks" class="px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-sm" />
+        <button onclick="addExamMark()" class="py-2 rounded-lg bg-emerald-500 text-slate-950 font-semibold text-sm">Save Score</button>
+      </div>
+      <div id="marksList" class="space-y-2"></div>
+    </section>
+
+    <!-- TAB 4: ELECTRICAL JE SYLLABUS -->
+    <section id="tab-syllabus" class="tab-panel hidden grid md:grid-cols-2 gap-4">
+      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5">
+        <h3 class="font-semibold text-emerald-400 mb-2">1. Network Theory & Basic Electrical</h3>
+        <p class="text-xs text-slate-300 leading-relaxed">DC/AC Circuits, KCL/KVL, Network Theorems (Thevenin, Norton, Superposition, Max Power), Resonance, Three-Phase Circuits, Magnetic Circuits.</p>
+      </div>
+      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5">
+        <h3 class="font-semibold text-emerald-400 mb-2">2. Electrical Machines</h3>
+        <p class="text-xs text-slate-300 leading-relaxed">DC Generators & Motors, Single & Three-Phase Transformers, Synchronous Machines, Three-Phase & Single-Phase Induction Motors, Special Machines.</p>
+      </div>
+      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5">
+        <h3 class="font-semibold text-emerald-400 mb-2">3. Power Systems & Switchgear</h3>
+        <p class="text-xs text-slate-300 leading-relaxed">Generation (Thermal, Hydro, Solar), Transmission & Distribution, Cables, Fault Analysis, Circuit Breakers, Relays, Earthing & Protection.</p>
+      </div>
+      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5">
+        <h3 class="font-semibold text-emerald-400 mb-2">4. Measurement, Electronics & Utilization</h3>
+        <p class="text-xs text-slate-300 leading-relaxed">PMMC, MI, Wattmeter, Energy Meter, CRO, Bridges, Diodes, BJT, Op-Amp, Digital Logic, Illumination, Electric Heating & Welding.</p>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    // Replace with your Firebase Web Config from Project Settings -> General
+    const firebaseConfig = {
+      apiKey: "YOUR_FIREBASE_API_KEY",
+      authDomain: "mech-career-desk.firebaseapp.com",
+      projectId: "mech-career-desk",
+      storageBucket: "mech-career-desk.firebasestorage.app",
+      messagingSenderId: "YOUR_SENDER_ID",
+      appId: "YOUR_APP_ID"
+    };
+
+    firebase.initializeApp(firebaseConfig);
+    const auth = firebase.auth();
+    const db = firebase.firestore();
+    let currentUser = null;
+    let allJobs = [];
+
+    auth.onAuthStateChanged(user => {
+      if (user) {
+        currentUser = user;
+        document.getElementById('loginBox').classList.add('hidden');
+        document.getElementById('appBox').classList.remove('hidden');
+        document.getElementById('userBadge').textContent = `Signed in as ${user.email}`;
+        loadJobs();
+        loadStudyLogs();
+        loadMarks();
+      } else {
+        document.getElementById('loginBox').classList.remove('hidden');
+        document.getElementById('appBox').classList.add('hidden');
+      }
+    });
+
+    document.getElementById('loginForm').addEventListener('submit', async e => {
+      e.preventDefault();
+      const err = document.getElementById('loginErr');
+      err.classList.add('hidden');
+      try {
+        await auth.signInWithEmailAndPassword(
+          document.getElementById('email').value.trim(),
+          document.getElementById('password').value
+        );
+      } catch (ex) {
+        err.textContent = ex.message;
+        err.classList.remove('hidden');
+      }
+    });
+
+    function logout() { auth.signOut(); }
+
+    function showTab(name) {
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById(`tab-${name}`).classList.remove('hidden');
+      document.querySelectorAll('.tab-btn').forEach(b => {
+        b.className = b.dataset.tab === name
+          ? 'tab-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-emerald-500 text-slate-950'
+          : 'tab-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-800 text-slate-300';
+      });
+    }
+
+    async function loadJobs() {
+      try {
+        const res = await fetch('./jobs.json?t=' + Date.now());
+        const data = await res.json();
+        allJobs = data.jobs || [];
+        document.getElementById('jobsUpdated').textContent = `Last Synced: ${data.last_updated || 'Just now'} (${allJobs.length} vacancies)`;
+        renderJobs();
+      } catch {
+        document.getElementById('jobsUpdated').textContent = 'Run GitHub Actions once to populate jobs.json';
+      }
+    }
+
+    function renderJobs() {
+      const cat = document.getElementById('catFilter').value;
+      const list = cat === 'ALL' ? allJobs : allJobs.filter(j => j.cat === cat);
+      document.getElementById('jobsList').innerHTML = list.map(j => `
+        <div class="bg-slate-900 border border-slate-800 rounded-xl p-4 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-400 font-semibold">${j.cat}</span>
+            <span class="text-xs text-slate-400">${j.loc}</span>
+          </div>
+          <h3 class="font-semibold text-white text-sm">${j.tit}</h3>
+          <p class="text-xs text-slate-400">${j.qual} • ${j.sal}</p>
+          <div class="pt-2 flex gap-2">
+            <a href="${j.url}" target="_blank" class="px-3 py-1 rounded bg-slate-800 text-xs text-slate-200 hover:bg-slate-700">Official Notice</a>
+            <a href="${j.app}" target="_blank" class="px-3 py-1 rounded bg-emerald-500 text-xs text-slate-950 font-semibold">Apply Portal</a>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    async function addStudyLog() {
+      const subject = document.getElementById('studySubject').value;
+      const hours = parseFloat(document.getElementById('studyHours').value);
+      if (!hours || hours <= 0) return;
+      const today = new Date().toISOString().slice(0, 10);
+      await db.collection('users').doc(currentUser.uid).collection('studyLogs').add({
+        subject, hours, date: today, createdAt: firebase.firestore.FieldValue.serverTimestamp()
+      });
+      document.getElementById('studyHours').value = '';
+      loadStudyLogs();
+    }
+
+    async function loadStudyLogs() {
+      const today = new Date().toISOString().slice(0, 10);
+      const snap = await db.collection('users').doc(currentUser.uid).collection('studyLogs')
+        .where('date', '==', today).get();
+      let total = 0;
+      const items = [];
+      snap.forEach(doc => {
+        const d = doc.data();
+        total += Number(d.hours || 0);
+        items.push(`<div class="flex justify-between items-center bg-slate-950 px-3 py-2 rounded-lg text-xs">
+          <span>${d.subject}</span><span class="text-emerald-400 font-semibold">${d.hours} hrs</span>
+        </div>`);
+      });
+      document.getElementById('studyLogs').innerHTML = items.join('') || '<p class="text-xs text-slate-500">No study sessions logged today.</p>';
+      document.getElementById('totalHoursText').textContent = `${total.toFixed(1)}h`;
+      const pct = Math.min(total / 24, 1);
+      const circumference = 326.7;
+      document.getElementById('studyRing').style.strokeDashoffset = circumference - pct * circumference;
+    }
+
+    async function addExamMark() {
+      const name = document.getElementById('examName').value.trim();
+      const score = parseFloat(document.getElementById('examScore').value);
+      const total = parseFloat(document.getElementById('examTotal').value);
+      if (!name || isNaN(score) || !total) return;
+      await db.collection('users').doc(currentUser.uid).collection('examMarks').add({
+        name, score, total, createdAt: firebase.firestore.FieldValue.serverTimestamp()
+      });
+      document.getElementById('examName').value = '';
+      document.getElementById('examScore').value = '';
+      document.getElementById('examTotal').value = '';
+      loadMarks();
+    }
+
+    async function loadMarks() {
+      const snap = await db.collection('users').doc(currentUser.uid).collection('examMarks').get();
+      const rows = [];
+      snap.forEach(doc => {
+        const d = doc.data();
+        const pct = ((d.score / d.total) * 100).toFixed(1);
+        rows.push(`<div class="flex justify-between items-center bg-slate-950 px-4 py-2.5 rounded-lg text-xs">
+          <span class="font-medium text-white">${d.name}</span>
+          <span class="text-emerald-400 font-semibold">${d.score} / ${d.total} (${pct}%)</span>
+        </div>`);
+      });
+      document.getElementById('marksList').innerHTML = rows.join('') || '<p class="text-xs text-slate-500">No exam scores added yet.</p>';
+    }
+  </script>
+</body>
+</html>
