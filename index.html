@@ -15,7 +15,7 @@
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     }
     .ring-progress {
-      transition: stroke-dashoffset 0.4s ease;
+      transition: stroke-dashoffset 0.35s ease;
     }
   </style>
 </head>
@@ -30,7 +30,7 @@
         </div>
         <div>
           <h1 class="text-xl font-bold text-slate-900">Electrical Career Desk</h1>
-          <p class="text-xs text-blue-700 font-medium">Kundan • Diploma Electrical Engineering Portal</p>
+          <p class="text-xs text-blue-700 font-medium">Kundan Kumar • Diploma Electrical Engineering</p>
         </div>
       </div>
 
@@ -40,15 +40,12 @@
           <input id="emailInput" type="email" value="kk9117525181@gmail.com"
             class="w-full px-3.5 py-2.5 rounded-xl bg-blue-50/50 border border-blue-200 text-slate-900 text-sm focus:outline-none focus:border-blue-600 focus:bg-white" />
         </div>
-
         <div>
           <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1">Password</label>
           <input id="passwordInput" type="password" placeholder="Enter password"
             class="w-full px-3.5 py-2.5 rounded-xl bg-blue-50/50 border border-blue-200 text-slate-900 text-sm focus:outline-none focus:border-blue-600 focus:bg-white" />
         </div>
-
         <p id="loginError" class="text-xs text-red-600 font-medium hidden"></p>
-
         <button id="loginBtn" onclick="loginUser()"
           class="w-full py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm transition shadow-sm">
           Login to Desk
@@ -77,17 +74,17 @@
               <div class="flex flex-wrap items-center gap-2 mt-2">
                 <span class="text-[11px] font-medium px-2.5 py-0.5 rounded bg-blue-50 text-blue-700 border border-blue-200">100% Official Portals Only</span>
                 <span id="syncStatusBadge" class="text-[11px] font-medium px-2.5 py-0.5 rounded bg-slate-100 text-slate-600 border border-slate-200">Synced: 10 Dec 2026</span>
-                <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded bg-blue-600 text-white">Blue &amp; White UI</span>
+                <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded bg-blue-600 text-white">Cloud Saved • Blue &amp; White</span>
               </div>
             </div>
           </div>
 
           <div class="flex flex-wrap items-center gap-2 text-xs font-semibold">
             <button onclick="openAddJobModal()" class="px-3.5 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white shadow-sm">+ Add Job</button>
-            <button onclick="switchTab('syllabus')" class="px-3 py-2 rounded-lg bg-blue-50 hover:bg-blue-100 text-blue-800 border border-blue-200">Syllabus</button>
-            <button onclick="loadJobs(true)" class="px-3 py-2 rounded-lg bg-white hover:bg-blue-50 text-blue-700 border border-blue-200">Sync</button>
-            <button onclick="exportBackup()" class="px-3 py-2 rounded-lg bg-white hover:bg-blue-50 text-slate-700 border border-blue-200">Backup</button>
-            <button onclick="logoutUser()" class="px-3 py-2 rounded-lg bg-white hover:bg-red-50 text-red-600 border border-red-200">Logout</button>
+            <button onclick="switchTab('docs')" class="px-3.5 py-2 rounded-lg bg-blue-50 hover:bg-blue-100 text-blue-800 border border-blue-200">Drive</button>
+            <button onclick="loadJobs(true)" class="px-3.5 py-2 rounded-lg bg-white hover:bg-blue-50 text-blue-700 border border-blue-200">Sync</button>
+            <button onclick="exportAllBackup()" class="px-3.5 py-2 rounded-lg bg-white hover:bg-blue-50 text-slate-700 border border-blue-200">Backup</button>
+            <button onclick="logoutUser()" class="px-3.5 py-2 rounded-lg bg-white hover:bg-red-50 text-red-600 border border-red-200">Logout</button>
           </div>
         </div>
 
@@ -101,26 +98,30 @@
           <button onclick="setCategory('PRIVATE')" id="cat-PRIVATE" class="cat-pill px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-700 border border-blue-200 hover:bg-blue-50">5. Private / Core</button>
         </div>
 
-        <!-- Feature Tabs -->
-        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-          <button onclick="switchTab('study')" id="tab-study" class="nav-subtab py-2 px-3 rounded-xl bg-white hover:bg-blue-50 text-slate-800 border border-blue-200 text-xs font-semibold flex items-center justify-center gap-2">
-            <span>24h Study Tracker</span>
+        <!-- Main Feature Tabs -->
+        <div class="grid grid-cols-2 sm:grid-cols-5 gap-2">
+          <button onclick="switchTab('study')" id="tab-study" class="nav-subtab py-2 px-3 rounded-xl bg-white hover:bg-blue-50 text-slate-800 border border-blue-200 text-xs font-semibold">
+            Study Tracker
           </button>
-          <button onclick="switchTab('jobs')" id="tab-jobs" class="nav-subtab py-2 px-3 rounded-xl bg-blue-50 text-blue-800 border border-blue-300 text-xs font-semibold flex items-center justify-center gap-2">
-            <span>JE Vacancies &amp; Docs</span>
+          <button onclick="switchTab('jobs')" id="tab-jobs" class="nav-subtab py-2 px-3 rounded-xl bg-blue-50 text-blue-800 border border-blue-300 text-xs font-semibold">
+            JE Vacancies
           </button>
-          <button onclick="switchTab('syllabus')" id="tab-syllabus" class="nav-subtab py-2 px-3 rounded-xl bg-white hover:bg-blue-50 text-slate-800 border border-blue-200 text-xs font-semibold flex items-center justify-center gap-2">
-            <span>EE Syllabus</span>
+          <button onclick="switchTab('docs')" id="tab-docs" class="nav-subtab py-2 px-3 rounded-xl bg-white hover:bg-blue-50 text-slate-800 border border-blue-200 text-xs font-semibold">
+            Docs &amp; Drive
           </button>
-          <button onclick="switchTab('marks')" id="tab-marks" class="nav-subtab py-2 px-3 rounded-xl bg-white hover:bg-blue-50 text-slate-800 border border-blue-200 text-xs font-semibold flex items-center justify-center gap-2">
-            <span>Exam Marks</span>
+          <button onclick="switchTab('syllabus')" id="tab-syllabus" class="nav-subtab py-2 px-3 rounded-xl bg-white hover:bg-blue-50 text-slate-800 border border-blue-200 text-xs font-semibold">
+            EE Syllabus
+          </button>
+          <button onclick="switchTab('marks')" id="tab-marks" class="nav-subtab col-span-2 sm:col-span-1 py-2 px-3 rounded-xl bg-white hover:bg-blue-50 text-slate-800 border border-blue-200 text-xs font-semibold">
+            Exam Marks
           </button>
         </div>
       </div>
     </header>
 
-    <main class="max-w-6xl w-full mx-auto px-4 py-5 flex-1">
-      <!-- TAB 1: JOBS FEED -->
+    <main class="max-w-6xl w-full mx-auto px-4 py-5 flex-1 space-y-5">
+
+      <!-- TAB 1: JE VACANCIES -->
       <section id="section-jobs" class="space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-3">
           <div class="flex items-center gap-2.5">
@@ -138,81 +139,243 @@
           <p id="vacancyCountText" class="text-xs font-semibold text-slate-600">Showing Official Vacancies</p>
         </div>
 
-        <div id="jobsList" class="space-y-4">
-          <div class="bg-white border border-blue-200 rounded-2xl p-6 text-sm text-slate-500">Loading vacancies...</div>
-        </div>
+        <div id="jobsList" class="space-y-4"></div>
       </section>
 
-      <!-- TAB 2: 24H STUDY TRACKER -->
-      <section id="section-study" class="hidden space-y-5">
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-          <div class="bg-white border border-blue-200 rounded-2xl p-5 flex items-center gap-4">
-            <svg class="w-20 h-20 -rotate-90 shrink-0" viewBox="0 0 80 80">
-              <circle cx="40" cy="40" r="32" stroke="#dbeafe" stroke-width="8" fill="none" />
-              <circle id="studyRing" cx="40" cy="40" r="32" stroke="#2563eb" stroke-width="8" fill="none"
-                stroke-linecap="round" stroke-dasharray="201" stroke-dashoffset="201" class="ring-progress" />
-            </svg>
-            <div>
-              <div class="text-xs font-semibold uppercase text-blue-700">Today's Study</div>
-              <div id="todayHoursText" class="text-2xl font-bold text-slate-900">0 / 8 hrs</div>
-              <div class="text-xs text-slate-500">Daily target progress</div>
+      <!-- TAB 2: DAILY & MONTHLY STUDY LOG (1-31 TABLE + RING) -->
+      <section id="section-study" class="hidden space-y-4">
+        <div class="bg-white border border-blue-200 rounded-2xl p-5 shadow-sm">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+            <h2 class="text-base font-bold text-slate-900">Daily &amp; Monthly Study Log</h2>
+            <div class="flex items-center gap-2 text-xs font-semibold">
+              <span class="text-slate-600">Month/Year:</span>
+              <input id="studyMonthInput" type="month" value="2026-12" onchange="renderStudyMonth()"
+                class="px-3 py-1.5 rounded-lg bg-blue-50/60 border border-blue-200 text-slate-800" />
             </div>
           </div>
 
-          <div class="md:col-span-2 bg-white border border-blue-200 rounded-2xl p-5">
-            <h3 class="font-bold text-slate-900 mb-3">Log Study Session</h3>
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-              <input id="studyTopic" type="text" placeholder="e.g. Transformers & Induction Motor"
-                class="px-3.5 py-2 rounded-xl bg-blue-50/50 border border-blue-200 text-sm focus:outline-none focus:border-blue-600" />
-              <input id="studyHours" type="number" step="0.5" min="0.5" max="24" placeholder="Hours (e.g. 2.5)"
-                class="px-3.5 py-2 rounded-xl bg-blue-50/50 border border-blue-200 text-sm focus:outline-none focus:border-blue-600" />
-              <button onclick="addStudyLog()"
-                class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm">
-                + Add Session
-              </button>
+          <div class="grid grid-cols-1 lg:grid-cols-4 gap-4 items-center">
+            <div class="lg:col-span-3 space-y-3">
+              <div class="grid grid-cols-1 sm:grid-cols-4 gap-2.5">
+                <input id="studyDateInput" type="date" value="2026-12-10"
+                  class="px-3 py-2 rounded-xl bg-blue-50/50 border border-blue-200 text-xs font-medium" />
+                <input id="studyHoursInput" type="number" step="0.5" min="0" max="24" placeholder="Hours (e.g. 5)"
+                  class="px-3 py-2 rounded-xl bg-blue-50/50 border border-blue-200 text-xs font-medium" />
+                <select id="studyStatusInput"
+                  class="px-3 py-2 rounded-xl bg-blue-50/50 border border-blue-200 text-xs font-medium">
+                  <option value="Present (Padhai Hui)">Present (Padhai Hui)</option>
+                  <option value="Absent">Absent</option>
+                </select>
+                <input id="studyTopicInput" type="text" placeholder="Kya Padha? (Subject / Topic)"
+                  class="px-3 py-2 rounded-xl bg-blue-50/50 border border-blue-200 text-xs font-medium" />
+              </div>
+
+              <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+                <div class="flex flex-wrap items-center gap-2">
+                  <button onclick="saveDayStudyRecord()" class="px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold shadow-sm">
+                    Save Day Record
+                  </button>
+                  <button onclick="downloadStudyCSV()" class="px-3.5 py-2 rounded-lg bg-blue-50 hover:bg-blue-100 text-blue-800 border border-blue-200 text-xs font-semibold">
+                    Download Month CSV
+                  </button>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-2 text-xs font-semibold">
+                  <span id="presentDaysBadge" class="px-2.5 py-1 rounded-lg bg-blue-50 text-blue-800 border border-blue-200">Present: 0 Days</span>
+                  <span id="absentDaysBadge" class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 border border-slate-200">Absent: 0 Days</span>
+                  <span id="monthlyTotalBadge" class="px-2.5 py-1 rounded-lg bg-blue-600 text-white">Monthly Total: 0.0 Hours</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- 24h Ring Summary -->
+            <div class="bg-blue-50/50 border border-blue-200 rounded-2xl p-4 flex flex-col items-center justify-center text-center">
+              <div class="relative w-24 h-24 flex items-center justify-center">
+                <svg class="w-24 h-24 -rotate-90" viewBox="0 0 96 96">
+                  <circle cx="48" cy="48" r="38" stroke="#dbeafe" stroke-width="9" fill="none" />
+                  <circle id="study24Ring" cx="48" cy="48" r="38" stroke="#2563eb" stroke-width="9" fill="none"
+                    stroke-linecap="round" stroke-dasharray="239" stroke-dashoffset="239" class="ring-progress" />
+                </svg>
+                <div class="absolute inset-0 flex flex-col items-center justify-center">
+                  <span id="ringHoursLabel" class="text-sm font-bold text-slate-900">0/24h</span>
+                  <span id="ringDateLabel" class="text-[10px] text-slate-500">2026-12-10</span>
+                </div>
+              </div>
+              <p id="ringPctText" class="text-xs font-semibold text-blue-800 mt-2">0% of 24 Hours</p>
             </div>
           </div>
         </div>
 
-        <div id="studyLogsList" class="bg-white border border-blue-200 rounded-2xl p-5 space-y-2.5"></div>
+        <!-- Date 1-31 Table -->
+        <div class="bg-white border border-blue-200 rounded-2xl overflow-hidden shadow-sm">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead>
+                <tr class="bg-blue-700 text-white">
+                  <th class="py-3 px-4 font-semibold">Date (1-31)</th>
+                  <th class="py-3 px-3 font-semibold">Day</th>
+                  <th class="py-3 px-3 font-semibold">Status</th>
+                  <th class="py-3 px-3 font-semibold">Study Hours</th>
+                  <th class="py-3 px-4 font-semibold">Kya Padha (Topics / Notes)</th>
+                  <th class="py-3 px-4 font-semibold text-right">Quick Edit</th>
+                </tr>
+              </thead>
+              <tbody id="studyMonthTableBody" class="divide-y divide-blue-100"></tbody>
+            </table>
+          </div>
+        </div>
       </section>
 
-      <!-- TAB 3: EXAM MARKS -->
-      <section id="section-marks" class="hidden space-y-5">
-        <div class="bg-white border border-blue-200 rounded-2xl p-5">
-          <h3 class="font-bold text-slate-900 mb-3">Record Mock Test / Exam Score</h3>
-          <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
-            <input id="examName" type="text" placeholder="Exam / Test Name (e.g. RRB JE Mock 1)"
-              class="px-3.5 py-2 rounded-xl bg-blue-50/50 border border-blue-200 text-sm focus:outline-none focus:border-blue-600" />
-            <input id="scoredMarks" type="number" placeholder="Scored Marks"
-              class="px-3.5 py-2 rounded-xl bg-blue-50/50 border border-blue-200 text-sm focus:outline-none focus:border-blue-600" />
-            <input id="totalMarks" type="number" placeholder="Total Marks"
-              class="px-3.5 py-2 rounded-xl bg-blue-50/50 border border-blue-200 text-sm focus:outline-none focus:border-blue-600" />
-            <button onclick="addMarkEntry()"
-              class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm">
-              Save Score
+      <!-- TAB 3: DOCS & DRIVE -->
+      <section id="section-docs" class="hidden space-y-4">
+        <div class="bg-white border border-blue-200 rounded-2xl p-5 shadow-sm space-y-2">
+          <div class="flex items-center justify-between">
+            <h2 class="text-sm font-bold text-slate-900">Main Google Drive Folder Link (15 GB Free Storage)</h2>
+            <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded bg-blue-50 text-blue-700 border border-blue-200">Cloud Synced</span>
+          </div>
+          <div class="flex flex-col sm:flex-row gap-2.5 pt-1">
+            <input id="driveFolderInput" type="url" placeholder="https://drive.google.com/drive/folders/..."
+              class="flex-1 px-3.5 py-2 rounded-xl bg-blue-50/50 border border-blue-200 text-xs font-medium" />
+            <button onclick="saveDriveFolderLink()" class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold">
+              Save Folder Link
+            </button>
+            <button onclick="openDriveFolder()" class="px-4 py-2 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-800 border border-blue-200 text-xs font-semibold">
+              Open Drive ↗
             </button>
           </div>
         </div>
 
-        <div id="marksList" class="bg-white border border-blue-200 rounded-2xl p-5 space-y-2.5"></div>
-      </section>
+        <div class="bg-white border border-blue-200 rounded-2xl p-5 shadow-sm space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="text-sm font-bold text-slate-900">Add Serial-Wise Document Details (1-Tap Copy for Forms)</h3>
+            <button onclick="downloadDocsCSV()" class="px-3.5 py-1.5 rounded-lg bg-blue-50 hover:bg-blue-100 text-blue-800 border border-blue-200 text-xs font-semibold">
+              Download CSV
+            </button>
+          </div>
 
-      <!-- TAB 4: EE SYLLABUS -->
-      <section id="section-syllabus" class="hidden">
-        <div class="bg-white border border-blue-200 rounded-2xl p-6">
-          <h2 class="text-lg font-bold text-slate-900 mb-1">Diploma Electrical Engineering — Core JE Syllabus</h2>
-          <p class="text-xs text-slate-500 mb-4">Key subjects for SSC JE, RRB JE, State Discom &amp; PSU Diploma exams</p>
-          <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3 text-sm">
-            <div class="p-3.5 rounded-xl bg-blue-50 border border-blue-200 font-medium text-blue-950">1. Basic Electrical Concepts &amp; Network Theorems</div>
-            <div class="p-3.5 rounded-xl bg-blue-50 border border-blue-200 font-medium text-blue-950">2. AC Fundamentals &amp; Magnetic Circuits</div>
-            <div class="p-3.5 rounded-xl bg-blue-50 border border-blue-200 font-medium text-blue-950">3. Transformers (1-Phase &amp; 3-Phase)</div>
-            <div class="p-3.5 rounded-xl bg-blue-50 border border-blue-200 font-medium text-blue-950">4. DC Machines, Induction &amp; Synchronous Motors</div>
-            <div class="p-3.5 rounded-xl bg-blue-50 border border-blue-200 font-medium text-blue-950">5. Generation, Transmission &amp; Distribution</div>
-            <div class="p-3.5 rounded-xl bg-blue-50 border border-blue-200 font-medium text-blue-950">6. Switchgear, Protection, Estimation &amp; Measurements</div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5">
+            <input id="docNameInput" type="text" placeholder="Doc Name (e.g. Diploma EE)"
+              class="px-3 py-2 rounded-xl bg-blue-50/50 border border-blue-200 text-xs" />
+            <input id="docCertInput" type="text" placeholder="Certificate / Roll No. *"
+              class="px-3 py-2 rounded-xl bg-blue-50/50 border border-blue-200 text-xs" />
+            <input id="docDobInput" type="text" placeholder="DOB (DD/MM/YYYY)"
+              class="px-3 py-2 rounded-xl bg-blue-50/50 border border-blue-200 text-xs" />
+            <input id="docPassInput" type="text" placeholder="Passing Date / Year"
+              class="px-3 py-2 rounded-xl bg-blue-50/50 border border-blue-200 text-xs" />
+            <input id="docPercInput" type="text" placeholder="Percentage / CGPA"
+              class="px-3 py-2 rounded-xl bg-blue-50/50 border border-blue-200 text-xs" />
+          </div>
+          <div class="flex flex-col sm:flex-row gap-2.5">
+            <input id="docLinkInput" type="url" placeholder="Drive File Link (Optional)"
+              class="flex-1 px-3 py-2 rounded-xl bg-blue-50/50 border border-blue-200 text-xs" />
+            <button onclick="addDocumentRow()" class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold">
+              + Add Document Row
+            </button>
+          </div>
+        </div>
+
+        <div class="bg-white border border-blue-200 rounded-2xl overflow-hidden shadow-sm">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead>
+                <tr class="bg-blue-700 text-white">
+                  <th class="py-3 px-3 font-semibold">Sr.</th>
+                  <th class="py-3 px-3 font-semibold">Document</th>
+                  <th class="py-3 px-3 font-semibold">Certificate / Roll No.</th>
+                  <th class="py-3 px-3 font-semibold">Date of Birth</th>
+                  <th class="py-3 px-3 font-semibold">Passing Date</th>
+                  <th class="py-3 px-3 font-semibold">%/CGPA</th>
+                  <th class="py-3 px-3 font-semibold">Drive PDF</th>
+                  <th class="py-3 px-3 font-semibold text-right">Action</th>
+                </tr>
+              </thead>
+              <tbody id="docsTableBody" class="divide-y divide-blue-100"></tbody>
+            </table>
           </div>
         </div>
       </section>
+
+      <!-- TAB 4: ELECTRICAL SYLLABUS CHART -->
+      <section id="section-syllabus" class="hidden space-y-4">
+        <div class="bg-white border border-blue-200 rounded-2xl overflow-hidden shadow-sm">
+          <div class="px-5 py-4 border-b border-blue-100 flex items-center justify-between">
+            <h2 class="text-base font-bold text-slate-900">Diploma Electrical Syllabus Chart</h2>
+            <span id="overallSyllabusBadge" class="text-xs font-bold px-3 py-1 rounded-full bg-blue-50 text-blue-800 border border-blue-200">Overall: 0%</span>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead>
+                <tr class="bg-blue-700 text-white">
+                  <th class="py-3 px-4 font-semibold">Subject</th>
+                  <th class="py-3 px-4 font-semibold">Progress (%)</th>
+                  <th class="py-3 px-4 font-semibold">Revision</th>
+                  <th class="py-3 px-4 font-semibold text-center">Done (✓)</th>
+                </tr>
+              </thead>
+              <tbody id="syllabusTableBody" class="divide-y divide-blue-100"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 5: EXAM MARKS, ADMIT CARD & HISTORY -->
+      <section id="section-marks" class="hidden space-y-4">
+        <div class="bg-white border border-blue-200 rounded-2xl p-5 shadow-sm space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="text-base font-bold text-slate-900">Exam Marks, Admit Card &amp; History</h2>
+              <p class="text-xs text-slate-500">Agar result abhi aaya hai toh Marks aur Total khaali chhod kar + Add daba dein (Status automatic Pending save hoga).</p>
+            </div>
+            <button onclick="downloadMarksCSV()" class="px-3.5 py-1.5 rounded-lg bg-blue-50 hover:bg-blue-100 text-blue-800 border border-blue-200 text-xs font-semibold">
+              Download CSV
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-2.5">
+            <input id="examNameInput" type="text" placeholder="Exam Name *"
+              class="lg:col-span-2 px-3 py-2 rounded-xl bg-blue-50/50 border border-blue-200 text-xs" />
+            <input id="examDateInput" type="date"
+              class="px-3 py-2 rounded-xl bg-blue-50/50 border border-blue-200 text-xs" />
+            <input id="examAdmitLinkInput" type="url" placeholder="Admit Card Drive Link"
+              class="px-3 py-2 rounded-xl bg-blue-50/50 border border-blue-200 text-xs" />
+            <input id="examScoredInput" type="number" step="0.5" placeholder="Marks (Optional)"
+              class="px-3 py-2 rounded-xl bg-blue-50/50 border border-blue-200 text-xs" />
+            <input id="examTotalInput" type="number" step="0.5" placeholder="Total (Optional)"
+              class="px-3 py-2 rounded-xl bg-blue-50/50 border border-blue-200 text-xs" />
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2.5">
+            <input id="examCutoffInput" type="text" placeholder="Cutoff (Optional)"
+              class="w-full sm:w-48 px-3 py-2 rounded-xl bg-blue-50/50 border border-blue-200 text-xs" />
+            <button onclick="addExamRow()" class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold shadow-sm">
+              + Add
+            </button>
+          </div>
+        </div>
+
+        <div class="bg-white border border-blue-200 rounded-2xl overflow-hidden shadow-sm">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead>
+                <tr class="bg-blue-700 text-white">
+                  <th class="py-3 px-3 font-semibold">#</th>
+                  <th class="py-3 px-3 font-semibold">Exam</th>
+                  <th class="py-3 px-3 font-semibold">Date</th>
+                  <th class="py-3 px-3 font-semibold">Admit Card</th>
+                  <th class="py-3 px-3 font-semibold">Marks</th>
+                  <th class="py-3 px-3 font-semibold">Total</th>
+                  <th class="py-3 px-3 font-semibold">%/Status</th>
+                  <th class="py-3 px-3 font-semibold">Cutoff</th>
+                  <th class="py-3 px-3 font-semibold text-right">Action</th>
+                </tr>
+              </thead>
+              <tbody id="examTableBody" class="divide-y divide-blue-100"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
     </main>
   </div>
 
@@ -223,7 +386,7 @@
         <h3 class="text-base font-bold text-slate-900">Add Diploma Electrical JE / Technician Vacancy</h3>
         <button onclick="closeAddJobModal()" class="text-xs font-semibold text-slate-500 hover:text-slate-800">Close</button>
       </div>
-      <input id="newJobTitle" type="text" placeholder="Title (e.g. RSSB JE Recruitment 2026)"
+      <input id="newJobTitle" type="text" placeholder="Title (e.g. WBSETCL JE Electrical 2026)"
         class="w-full px-3.5 py-2 rounded-xl bg-blue-50/50 border border-blue-200 text-sm" />
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
         <select id="newJobCat" class="px-3.5 py-2 rounded-xl bg-blue-50/50 border border-blue-200 text-sm">
@@ -233,11 +396,11 @@
           <option value="CENTRAL">CENTRAL</option>
           <option value="PRIVATE">PRIVATE</option>
         </select>
-        <input id="newJobClosing" type="text" placeholder="Closing Date / Update"
+        <input id="newJobClosing" type="text" placeholder="Status / Closing Date"
           class="px-3.5 py-2 rounded-xl bg-blue-50/50 border border-blue-200 text-sm" />
       </div>
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-        <input id="newJobPosts" type="text" placeholder="No. of Posts (e.g. 874 Junior Engineer Posts)"
+        <input id="newJobPosts" type="text" placeholder="No. of Posts (e.g. 202 JE Posts)"
           class="px-3.5 py-2 rounded-xl bg-blue-50/50 border border-blue-200 text-sm" />
         <input id="newJobLocation" type="text" placeholder="Location (e.g. All India / State Power)"
           class="px-3.5 py-2 rounded-xl bg-blue-50/50 border border-blue-200 text-sm" />
@@ -275,7 +438,6 @@
     let activeCategory = "ALL";
     let activeCollection = "electrical_jobs";
 
-    // First image mein dikhne wali saari Diploma Electrical vacancies (GATE ke bina)
     const diplomaElectricalJobs = [
       {
         title: "IOCL JE (Fake) Recruitment 2026 Circulated On Social Media, Check Latest Update",
@@ -345,6 +507,17 @@
       }
     ];
 
+    const defaultSyllabusItems = [
+      { subject: "Basic Electrical & Network Theorems", progress: 65, revision: "1st Revision", done: false },
+      { subject: "AC Fundamentals & Magnetic Circuits", progress: 70, revision: "1st Revision", done: false },
+      { subject: "Transformers (Single & Three Phase)", progress: 75, revision: "2nd Revision", done: true },
+      { subject: "DC Machines & Synchronous Machines", progress: 55, revision: "1st Revision", done: false },
+      { subject: "Induction Motors & Fractional HP Motors", progress: 60, revision: "1st Revision", done: false },
+      { subject: "Power System: Generation, Transmission & Distribution", progress: 50, revision: "Pending", done: false },
+      { subject: "Switchgear, Protection & Earthing", progress: 45, revision: "Pending", done: false },
+      { subject: "Electrical Measurements, Estimation & Basic Electronics", progress: 55, revision: "1st Revision", done: false }
+    ];
+
     function loginUser() {
       const email = document.getElementById("emailInput").value.trim();
       const pass = document.getElementById("passwordInput").value;
@@ -366,8 +539,10 @@
         document.getElementById("loginBox").classList.add("hidden");
         document.getElementById("appBox").classList.remove("hidden");
         loadJobs();
-        loadStudyLogs();
-        loadMarks();
+        renderStudyMonth();
+        loadDocsState();
+        renderSyllabusTable();
+        renderExamTable();
       } else {
         currentUser = null;
         document.getElementById("appBox").classList.add("hidden");
@@ -376,14 +551,14 @@
     });
 
     function switchTab(tab) {
-      ["jobs", "study", "marks", "syllabus"].forEach(t => {
+      ["jobs", "study", "docs", "syllabus", "marks"].forEach(t => {
         const sec = document.getElementById("section-" + t);
         if (sec) sec.classList.toggle("hidden", t !== tab);
         const btn = document.getElementById("tab-" + t);
         if (btn) {
           btn.className = (t === tab)
-            ? "nav-subtab py-2 px-3 rounded-xl bg-blue-50 text-blue-800 border border-blue-300 text-xs font-semibold flex items-center justify-center gap-2"
-            : "nav-subtab py-2 px-3 rounded-xl bg-white hover:bg-blue-50 text-slate-800 border border-blue-200 text-xs font-semibold flex items-center justify-center gap-2";
+            ? "nav-subtab py-2 px-3 rounded-xl bg-blue-50 text-blue-800 border border-blue-300 text-xs font-semibold"
+            : "nav-subtab py-2 px-3 rounded-xl bg-white hover:bg-blue-50 text-slate-800 border border-blue-200 text-xs font-semibold";
         }
       });
     }
@@ -402,14 +577,12 @@
     async function loadJobs(showToast = false) {
       const syncBadge = document.getElementById("syncStatusBadge");
       const candidateCols = ["electrical_jobs", "jobs", "ee_jobs"];
-
       try {
         let found = false;
         for (const col of candidateCols) {
           const snap = await db.collection(col).limit(50).get();
           if (!snap.empty) {
             activeCollection = col;
-            // GATE wali jobs filter out karke sirf Diploma / JE / Technician vacancies rakhenge
             const firestoreJobs = snap.docs
               .map(d => ({ id: d.id, ...d.data() }))
               .filter(j => !`${j.title || ""} ${j.category || ""}`.toUpperCase().includes("GATE"));
@@ -418,16 +591,13 @@
             break;
           }
         }
-        if (!found) {
-          allJobs = diplomaElectricalJobs;
-        }
+        if (!found) allJobs = diplomaElectricalJobs;
         const nowStr = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
         if (syncBadge) syncBadge.textContent = `Synced: 10 Dec 2026 • ${nowStr}`;
         renderJobs();
         if (showToast) alert("Electrical Diploma vacancies synced!");
       } catch (e) {
         allJobs = diplomaElectricalJobs;
-        if (syncBadge) syncBadge.textContent = "Synced: 10 Dec 2026";
         renderJobs();
       }
     }
@@ -451,12 +621,12 @@
       }
 
       if (!filtered.length) {
-        listEl.innerHTML = `<div class="bg-white border border-blue-200 rounded-2xl p-6 text-sm text-slate-600">No Diploma JE vacancies match this filter. Click <strong>+ Add Job</strong> to add one.</div>`;
+        listEl.innerHTML = `<div class="bg-white border border-blue-200 rounded-2xl p-6 text-sm text-slate-600">No vacancies match this filter.</div>`;
         return;
       }
 
       listEl.innerHTML = filtered.map(job => {
-        const titleText = job.title || job.role || "Diploma Electrical Engineering Vacancy";
+        const titleText = job.title || job.role || "Diploma Electrical Vacancy";
         const catText = (job.category || "PSU DIRECT").toUpperCase();
         const postsText = job.posts || job.vacancies || "Diploma / Technician Posts";
         const closingText = job.closingDate || job.lastDate || job.postedDate || "Check Notification";
@@ -497,13 +667,8 @@
       }).join("");
     }
 
-    function openAddJobModal() {
-      document.getElementById("addJobModal").classList.remove("hidden");
-    }
-
-    function closeAddJobModal() {
-      document.getElementById("addJobModal").classList.add("hidden");
-    }
+    function openAddJobModal() { document.getElementById("addJobModal").classList.remove("hidden"); }
+    function closeAddJobModal() { document.getElementById("addJobModal").classList.add("hidden"); }
 
     async function saveNewJob() {
       const title = document.getElementById("newJobTitle").value.trim();
@@ -517,10 +682,8 @@
         salary: document.getElementById("newJobSalary").value.trim() || "Official JE Pay Scale",
         eligibility: document.getElementById("newJobEligibility").value.trim() || "Diploma in Electrical Engineering",
         link: document.getElementById("newJobLink").value.trim() || "",
-        status: "New",
-        createdAt: firebase.firestore.FieldValue.serverTimestamp()
+        status: "New"
       };
-
       try {
         await db.collection(activeCollection).add(newDoc);
         closeAddJobModal();
@@ -533,91 +696,372 @@
       }
     }
 
-    function exportBackup() {
-      const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(allJobs, null, 2));
+    // --- STUDY LOG (1-31 MONTH TABLE + 24H RING) ---
+    function getStudyStore() {
+      return JSON.parse(localStorage.getItem("ee_study_logs_v1") || "{}");
+    }
+    function setStudyStore(obj) {
+      localStorage.setItem("ee_study_logs_v1", JSON.stringify(obj));
+    }
+
+    function saveDayStudyRecord() {
+      const dateStr = document.getElementById("studyDateInput").value || "2026-12-10";
+      const hoursVal = parseFloat(document.getElementById("studyHoursInput").value) || 0;
+      const statusVal = document.getElementById("studyStatusInput").value;
+      const topicVal = document.getElementById("studyTopicInput").value.trim();
+
+      const store = getStudyStore();
+      store[dateStr] = { hours: hoursVal, status: statusVal, topic: topicVal };
+      setStudyStore(store);
+
+      if (currentUser) {
+        db.collection("users").doc(currentUser.uid).collection("study_days").doc(dateStr).set({
+          date: dateStr, hours: hoursVal, status: statusVal, topic: topicVal
+        }).catch(() => {});
+      }
+      renderStudyMonth();
+    }
+
+    function fillEditDay(dateStr) {
+      const store = getStudyStore();
+      const rec = store[dateStr] || { hours: "", status: "Present (Padhai Hui)", topic: "" };
+      document.getElementById("studyDateInput").value = dateStr;
+      document.getElementById("studyHoursInput").value = rec.hours;
+      document.getElementById("studyStatusInput").value = rec.status || "Present (Padhai Hui)";
+      document.getElementById("studyTopicInput").value = rec.topic || "";
+      updateRingForDate(dateStr);
+      window.scrollTo({ top: 180, behavior: "smooth" });
+    }
+
+    function updateRingForDate(dateStr) {
+      const store = getStudyStore();
+      const rec = store[dateStr] || { hours: 0 };
+      const hrs = Number(rec.hours || 0);
+      const pct = Math.min(100, Math.round((hrs / 24) * 100));
+      document.getElementById("ringHoursLabel").textContent = `${hrs}/24h`;
+      document.getElementById("ringDateLabel").textContent = dateStr;
+      document.getElementById("ringPctText").textContent = `${pct}% of 24 Hours`;
+      document.getElementById("study24Ring").style.strokeDashoffset = 239 - (239 * pct) / 100;
+    }
+
+    function renderStudyMonth() {
+      const ym = document.getElementById("studyMonthInput").value || "2026-12";
+      const [yearStr, monthStr] = ym.split("-");
+      const year = parseInt(yearStr, 10);
+      const month = parseInt(monthStr, 10);
+      const daysInMonth = new Date(year, month, 0).getDate();
+      const store = getStudyStore();
+
+      const selectedDate = document.getElementById("studyDateInput").value;
+      if (!selectedDate || !selectedDate.startsWith(ym)) {
+        document.getElementById("studyDateInput").value = `${ym}-10`;
+      }
+      updateRingForDate(document.getElementById("studyDateInput").value);
+
+      let presentCount = 0;
+      let absentCount = 0;
+      let totalHours = 0;
+      const dayNames = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+      const rowsHtml = [];
+
+      for (let d = 1; d <= daysInMonth; d++) {
+        const dd = String(d).padStart(2, "0");
+        const fullDate = `${ym}-${dd}`;
+        const dayName = dayNames[new Date(year, month - 1, d).getDay()];
+        const rec = store[fullDate];
+
+        let statusCell = `<span class="text-slate-400">-</span>`;
+        let hoursCell = `<span class="text-slate-400">-</span>`;
+        let topicCell = `<span class="text-slate-400">-</span>`;
+
+        if (rec) {
+          if ((rec.status || "").includes("Absent")) {
+            absentCount++;
+            statusCell = `<span class="px-2 py-0.5 rounded bg-red-50 text-red-700 font-semibold">Absent</span>`;
+          } else {
+            presentCount++;
+            statusCell = `<span class="px-2 py-0.5 rounded bg-blue-50 text-blue-800 font-semibold">Present</span>`;
+          }
+          const h = Number(rec.hours || 0);
+          totalHours += h;
+          hoursCell = `<span class="font-semibold text-slate-900">${h}h</span>`;
+          topicCell = `<span class="text-slate-800">${rec.topic || "-"}</span>`;
+        }
+
+        rowsHtml.push(`
+          <tr class="hover:bg-blue-50/40">
+            <td class="py-2.5 px-4 font-medium text-slate-800">${d} (${fullDate})</td>
+            <td class="py-2.5 px-3 text-slate-600">${dayName}</td>
+            <td class="py-2.5 px-3">${statusCell}</td>
+            <td class="py-2.5 px-3">${hoursCell}</td>
+            <td class="py-2.5 px-4">${topicCell}</td>
+            <td class="py-2.5 px-4 text-right">
+              <button onclick="fillEditDay('${fullDate}')" class="px-2.5 py-1 rounded border border-blue-200 bg-blue-50 hover:bg-blue-100 text-blue-800 font-semibold">
+                Fill / Edit
+              </button>
+            </td>
+          </tr>
+        `);
+      }
+
+      document.getElementById("studyMonthTableBody").innerHTML = rowsHtml.join("");
+      document.getElementById("presentDaysBadge").textContent = `Present: ${presentCount} Days`;
+      document.getElementById("absentDaysBadge").textContent = `Absent: ${absentCount} Days`;
+      document.getElementById("monthlyTotalBadge").textContent = `Monthly Total: ${totalHours.toFixed(1)} Hours`;
+    }
+
+    function downloadStudyCSV() {
+      const ym = document.getElementById("studyMonthInput").value || "2026-12";
+      const store = getStudyStore();
+      let csv = "Date,Status,Hours,Topic\n";
+      Object.keys(store).sort().filter(k => k.startsWith(ym)).forEach(k => {
+        const r = store[k];
+        csv += `"${k}","${r.status || ""}","${r.hours || 0}","${(r.topic || "").replace(/"/g, '""')}"\n`;
+      });
+      triggerDownload(csv, `ee-study-log-${ym}.csv`, "text/csv");
+    }
+
+    // --- DOCS & DRIVE ---
+    function getDocsList() {
+      return JSON.parse(localStorage.getItem("ee_docs_list_v1") || "[]");
+    }
+    function setDocsList(arr) {
+      localStorage.setItem("ee_docs_list_v1", JSON.stringify(arr));
+    }
+
+    function loadDocsState() {
+      document.getElementById("driveFolderInput").value = localStorage.getItem("ee_drive_folder_v1") || "";
+      renderDocsTable();
+    }
+
+    function saveDriveFolderLink() {
+      const url = document.getElementById("driveFolderInput").value.trim();
+      localStorage.setItem("ee_drive_folder_v1", url);
+      alert("Drive folder link saved!");
+    }
+
+    function openDriveFolder() {
+      const url = document.getElementById("driveFolderInput").value.trim() || "https://drive.google.com";
+      window.open(url, "_blank", "noopener");
+    }
+
+    function addDocumentRow() {
+      const cert = document.getElementById("docCertInput").value.trim();
+      const docName = document.getElementById("docNameInput").value.trim() || "Diploma / Certificate";
+      if (!cert) return;
+      const list = getDocsList();
+      list.push({
+        docName,
+        cert,
+        dob: document.getElementById("docDobInput").value.trim() || "-",
+        passing: document.getElementById("docPassInput").value.trim() || "-",
+        perc: document.getElementById("docPercInput").value.trim() || "-",
+        link: document.getElementById("docLinkInput").value.trim() || ""
+      });
+      setDocsList(list);
+      ["docNameInput", "docCertInput", "docDobInput", "docPassInput", "docPercInput", "docLinkInput"].forEach(id => {
+        document.getElementById(id).value = "";
+      });
+      renderDocsTable();
+    }
+
+    function deleteDocRow(idx) {
+      const list = getDocsList();
+      list.splice(idx, 1);
+      setDocsList(list);
+      renderDocsTable();
+    }
+
+    function copyTextValue(val) {
+      navigator.clipboard?.writeText(val).catch(() => {});
+    }
+
+    function renderDocsTable() {
+      const list = getDocsList();
+      const tbody = document.getElementById("docsTableBody");
+      if (!list.length) {
+        tbody.innerHTML = `<tr><td colspan="8" class="py-6 text-center text-slate-500">No document added yet.</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = list.map((d, idx) => `
+        <tr class="hover:bg-blue-50/40">
+          <td class="py-2.5 px-3 font-semibold text-slate-600">${idx + 1}</td>
+          <td class="py-2.5 px-3 font-semibold text-slate-900">${d.docName}</td>
+          <td class="py-2.5 px-3"><button onclick="copyTextValue('${d.cert.replace(/'/g, "")}')" class="text-blue-700 underline font-medium">${d.cert}</button></td>
+          <td class="py-2.5 px-3">${d.dob}</td>
+          <td class="py-2.5 px-3">${d.passing}</td>
+          <td class="py-2.5 px-3">${d.perc}</td>
+          <td class="py-2.5 px-3">${d.link ? `<a href="${d.link}" target="_blank" rel="noopener" class="text-blue-600 underline font-semibold">Open PDF ↗</a>` : "-"}</td>
+          <td class="py-2.5 px-3 text-right"><button onclick="deleteDocRow(${idx})" class="px-2 py-1 rounded bg-red-50 text-red-600 font-semibold">Delete</button></td>
+        </tr>
+      `).join("");
+    }
+
+    function downloadDocsCSV() {
+      const list = getDocsList();
+      let csv = "Sr,Document,Certificate/Roll No,DOB,Passing Date,Percentage/CGPA,Drive Link\n";
+      list.forEach((d, i) => {
+        csv += `${i + 1},"${d.docName}","${d.cert}","${d.dob}","${d.passing}","${d.perc}","${d.link}"\n`;
+      });
+      triggerDownload(csv, "ee-documents.csv", "text/csv");
+    }
+
+    // --- SYLLABUS CHART ---
+    function getSyllabusList() {
+      const saved = localStorage.getItem("ee_syllabus_v1");
+      return saved ? JSON.parse(saved) : defaultSyllabusItems;
+    }
+    function setSyllabusList(arr) {
+      localStorage.setItem("ee_syllabus_v1", JSON.stringify(arr));
+    }
+
+    function updateSyllabusItem(idx, field, val) {
+      const list = getSyllabusList();
+      if (field === "progress") {
+        list[idx].progress = Math.max(0, Math.min(100, Number(val) || 0));
+      } else if (field === "revision") {
+        list[idx].revision = val;
+      } else if (field === "done") {
+        list[idx].done = Boolean(val);
+      }
+      setSyllabusList(list);
+      renderSyllabusTable();
+    }
+
+    function renderSyllabusTable() {
+      const list = getSyllabusList();
+      const avg = list.length
+        ? Math.round(list.reduce((acc, s) => acc + Number(s.progress || 0), 0) / list.length)
+        : 0;
+      document.getElementById("overallSyllabusBadge").textContent = `Overall: ${avg}%`;
+
+      document.getElementById("syllabusTableBody").innerHTML = list.map((s, i) => `
+        <tr class="hover:bg-blue-50/40">
+          <td class="py-3 px-4 font-semibold text-slate-900">${s.subject}</td>
+          <td class="py-3 px-4">
+            <div class="flex items-center gap-2.5">
+              <input type="number" min="0" max="100" value="${s.progress}"
+                onchange="updateSyllabusItem(${i}, 'progress', this.value)"
+                class="w-16 px-2 py-1 rounded-lg bg-blue-50/60 border border-blue-200 text-xs font-semibold" />
+              <span class="text-slate-500">%</span>
+              <div class="flex-1 min-w-[80px] h-2.5 rounded-full bg-blue-100 overflow-hidden">
+                <div class="h-full bg-blue-600 rounded-full" style="width:${s.progress}%"></div>
+              </div>
+            </div>
+          </td>
+          <td class="py-3 px-4">
+            <select onchange="updateSyllabusItem(${i}, 'revision', this.value)"
+              class="px-2.5 py-1.5 rounded-lg bg-blue-50/60 border border-blue-200 text-xs font-medium text-blue-900">
+              <option value="Pending" ${s.revision === "Pending" ? "selected" : ""}>Pending</option>
+              <option value="1st Revision" ${s.revision === "1st Revision" ? "selected" : ""}>1st Revision</option>
+              <option value="2nd Revision" ${s.revision === "2nd Revision" ? "selected" : ""}>2nd Revision</option>
+              <option value="3rd Revision" ${s.revision === "3rd Revision" ? "selected" : ""}>3rd Revision</option>
+            </select>
+          </td>
+          <td class="py-3 px-4 text-center">
+            <input type="checkbox" ${s.done ? "checked" : ""} onchange="updateSyllabusItem(${i}, 'done', this.checked)"
+              class="w-4 h-4 accent-blue-600 rounded cursor-pointer" />
+          </td>
+        </tr>
+      `).join("");
+    }
+
+    // --- EXAM MARKS & ADMIT CARD ---
+    function getExamsList() {
+      return JSON.parse(localStorage.getItem("ee_exams_list_v1") || "[]");
+    }
+    function setExamsList(arr) {
+      localStorage.setItem("ee_exams_list_v1", JSON.stringify(arr));
+    }
+
+    function addExamRow() {
+      const name = document.getElementById("examNameInput").value.trim();
+      if (!name) return;
+      const scoredRaw = document.getElementById("examScoredInput").value.trim();
+      const totalRaw = document.getElementById("examTotalInput").value.trim();
+      const list = getExamsList();
+      list.push({
+        name,
+        date: document.getElementById("examDateInput").value || "-",
+        admitLink: document.getElementById("examAdmitLinkInput").value.trim() || "",
+        scored: scoredRaw === "" ? null : Number(scoredRaw),
+        total: totalRaw === "" ? null : Number(totalRaw),
+        cutoff: document.getElementById("examCutoffInput").value.trim() || "-"
+      });
+      setExamsList(list);
+      ["examNameInput", "examDateInput", "examAdmitLinkInput", "examScoredInput", "examTotalInput", "examCutoffInput"].forEach(id => {
+        document.getElementById(id).value = "";
+      });
+      renderExamTable();
+    }
+
+    function deleteExamRow(idx) {
+      const list = getExamsList();
+      list.splice(idx, 1);
+      setExamsList(list);
+      renderExamTable();
+    }
+
+    function renderExamTable() {
+      const list = getExamsList();
+      const tbody = document.getElementById("examTableBody");
+      if (!list.length) {
+        tbody.innerHTML = `<tr><td colspan="9" class="py-6 text-center text-slate-500">No exam added yet.</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = list.map((ex, i) => {
+        const hasScores = ex.scored !== null && ex.total !== null && Number(ex.total) > 0;
+        const statusText = hasScores
+          ? `${((Number(ex.scored) / Number(ex.total)) * 100).toFixed(1)}%`
+          : `<span class="px-2 py-0.5 rounded bg-blue-50 text-blue-700 font-semibold">Pending</span>`;
+
+        return `
+          <tr class="hover:bg-blue-50/40">
+            <td class="py-2.5 px-3 font-semibold text-slate-600">${i + 1}</td>
+            <td class="py-2.5 px-3 font-semibold text-slate-900">${ex.name}</td>
+            <td class="py-2.5 px-3">${ex.date}</td>
+            <td class="py-2.5 px-3">${ex.admitLink ? `<a href="${ex.admitLink}" target="_blank" rel="noopener" class="text-blue-600 underline font-semibold">Admit Card ↗</a>` : "-"}</td>
+            <td class="py-2.5 px-3">${ex.scored !== null ? ex.scored : "-"}</td>
+            <td class="py-2.5 px-3">${ex.total !== null ? ex.total : "-"}</td>
+            <td class="py-2.5 px-3 font-bold text-blue-800">${statusText}</td>
+            <td class="py-2.5 px-3">${ex.cutoff}</td>
+            <td class="py-2.5 px-3 text-right"><button onclick="deleteExamRow(${i})" class="px-2 py-1 rounded bg-red-50 text-red-600 font-semibold">Delete</button></td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    function downloadMarksCSV() {
+      const list = getExamsList();
+      let csv = "#,Exam,Date,Admit Card,Marks,Total,Cutoff\n";
+      list.forEach((ex, i) => {
+        csv += `${i + 1},"${ex.name}","${ex.date}","${ex.admitLink}","${ex.scored ?? ""}","${ex.total ?? ""}","${ex.cutoff}"\n`;
+      });
+      triggerDownload(csv, "ee-exam-marks.csv", "text/csv");
+    }
+
+    function exportAllBackup() {
+      const payload = {
+        jobs: allJobs,
+        studyLogs: getStudyStore(),
+        docs: getDocsList(),
+        driveFolder: localStorage.getItem("ee_drive_folder_v1") || "",
+        syllabus: getSyllabusList(),
+        exams: getExamsList()
+      };
+      triggerDownload(JSON.stringify(payload, null, 2), "electrical-career-desk-full-backup.json", "application/json");
+    }
+
+    function triggerDownload(content, filename, mimeType) {
+      const blob = new Blob([content], { type: mimeType + ";charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
-      a.setAttribute("href", dataStr);
-      a.setAttribute("download", "electrical-career-desk-backup.json");
+      a.href = url;
+      a.download = filename;
       document.body.appendChild(a);
       a.click();
       a.remove();
-    }
-
-    async function addStudyLog() {
-      if (!currentUser) return;
-      const topic = document.getElementById("studyTopic").value.trim();
-      const hours = parseFloat(document.getElementById("studyHours").value);
-      if (!topic || isNaN(hours) || hours <= 0) return;
-
-      await db.collection("users").doc(currentUser.uid).collection("study_logs").add({
-        topic,
-        hours,
-        date: new Date().toISOString().slice(0, 10),
-        createdAt: firebase.firestore.FieldValue.serverTimestamp()
-      });
-      document.getElementById("studyTopic").value = "";
-      document.getElementById("studyHours").value = "";
-      loadStudyLogs();
-    }
-
-    async function loadStudyLogs() {
-      if (!currentUser) return;
-      try {
-        const snap = await db.collection("users").doc(currentUser.uid).collection("study_logs").limit(25).get();
-        const today = new Date().toISOString().slice(0, 10);
-        let todayTotal = 0;
-        const items = snap.docs.map(d => {
-          const data = d.data();
-          if (data.date === today) todayTotal += Number(data.hours || 0);
-          return data;
-        });
-
-        const target = 8;
-        const pct = Math.min(100, (todayTotal / target) * 100);
-        document.getElementById("todayHoursText").textContent = `${todayTotal} / ${target} hrs`;
-        document.getElementById("studyRing").style.strokeDashoffset = 201 - (201 * pct) / 100;
-
-        document.getElementById("studyLogsList").innerHTML = items.length
-          ? items.map(i => `<div class="flex items-center justify-between py-2 border-b border-blue-50 last:border-none text-sm"><span class="font-medium text-slate-800">${i.topic}</span><span class="text-blue-700 font-semibold">${i.hours} hrs • <span class="text-xs text-slate-400">${i.date}</span></span></div>`).join("")
-          : `<p class="text-sm text-slate-500">No study sessions logged yet.</p>`;
-      } catch (e) {
-        document.getElementById("studyLogsList").innerHTML = `<p class="text-sm text-slate-500">Study tracker ready.</p>`;
-      }
-    }
-
-    async function addMarkEntry() {
-      if (!currentUser) return;
-      const exam = document.getElementById("examName").value.trim();
-      const scored = parseFloat(document.getElementById("scoredMarks").value);
-      const total = parseFloat(document.getElementById("totalMarks").value);
-      if (!exam || isNaN(scored) || isNaN(total) || total <= 0) return;
-
-      await db.collection("users").doc(currentUser.uid).collection("exam_marks").add({
-        exam,
-        scored,
-        total,
-        createdAt: firebase.firestore.FieldValue.serverTimestamp()
-      });
-      document.getElementById("examName").value = "";
-      document.getElementById("scoredMarks").value = "";
-      document.getElementById("totalMarks").value = "";
-      loadMarks();
-    }
-
-    async function loadMarks() {
-      if (!currentUser) return;
-      try {
-        const snap = await db.collection("users").doc(currentUser.uid).collection("exam_marks").limit(25).get();
-        const items = snap.docs.map(d => d.data());
-        document.getElementById("marksList").innerHTML = items.length
-          ? items.map(m => {
-              const perc = ((m.scored / m.total) * 100).toFixed(1);
-              return `<div class="flex items-center justify-between py-2 border-b border-blue-50 last:border-none text-sm"><span class="font-semibold text-slate-800">${m.exam}</span><span class="px-3 py-1 rounded-full bg-blue-50 text-blue-700 font-bold text-xs">${m.scored} / ${m.total} (${perc}%)</span></div>`;
-            }).join("")
-          : `<p class="text-sm text-slate-500">No exam scores recorded yet.</p>`;
-      } catch (e) {
-        document.getElementById("marksList").innerHTML = `<p class="text-sm text-slate-500">Exam marks ready.</p>`;
-      }
+      URL.revokeObjectURL(url);
     }
   </script>
 </body>
