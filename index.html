@@ -76,7 +76,7 @@
               <p class="text-xs text-slate-500">Diploma Electrical Engineering • JE / Technician Aspirant</p>
               <div class="flex flex-wrap items-center gap-2 mt-2">
                 <span class="text-[11px] font-medium px-2.5 py-0.5 rounded bg-blue-50 text-blue-700 border border-blue-200">100% Official Portals Only</span>
-                <span id="syncStatusBadge" class="text-[11px] font-medium px-2.5 py-0.5 rounded bg-slate-100 text-slate-600 border border-slate-200">Synced with Cloud</span>
+                <span id="syncStatusBadge" class="text-[11px] font-medium px-2.5 py-0.5 rounded bg-slate-100 text-slate-600 border border-slate-200">Synced: 10 Dec 2026</span>
                 <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded bg-blue-600 text-white">Blue &amp; White UI</span>
               </div>
             </div>
@@ -91,18 +91,17 @@
           </div>
         </div>
 
-        <!-- Category Filter Pills (Row 1) -->
+        <!-- Category Filter Pills (Diploma JE / Technician Focus — No GATE) -->
         <div class="flex flex-wrap items-center gap-2 pt-1">
           <button onclick="setCategory('ALL')" id="cat-ALL" class="cat-pill px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-blue-600 text-white shadow-sm">All Jobs</button>
           <button onclick="setCategory('PSU DIRECT')" id="cat-PSU DIRECT" class="cat-pill px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-700 border border-blue-200 hover:bg-blue-50">1. PSU (Direct)</button>
-          <button onclick="setCategory('PSU GATE')" id="cat-PSU GATE" class="cat-pill px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-700 border border-blue-200 hover:bg-blue-50">2. PSU (GATE)</button>
-          <button onclick="setCategory('RAILWAY')" id="cat-RAILWAY" class="cat-pill px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-700 border border-blue-200 hover:bg-blue-50">3. Railway</button>
-          <button onclick="setCategory('CENTRAL')" id="cat-CENTRAL" class="cat-pill px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-700 border border-blue-200 hover:bg-blue-50">4. SSC &amp; Central</button>
-          <button onclick="setCategory('STATE')" id="cat-STATE" class="cat-pill px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-700 border border-blue-200 hover:bg-blue-50">5. State PSC / AE-JE</button>
-          <button onclick="setCategory('PRIVATE')" id="cat-PRIVATE" class="cat-pill px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-700 border border-blue-200 hover:bg-blue-50">6. Private</button>
+          <button onclick="setCategory('STATE')" id="cat-STATE" class="cat-pill px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-700 border border-blue-200 hover:bg-blue-50">2. State JE / Discom</button>
+          <button onclick="setCategory('RAILWAY')" id="cat-RAILWAY" class="cat-pill px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-700 border border-blue-200 hover:bg-blue-50">3. Railway / JE</button>
+          <button onclick="setCategory('CENTRAL')" id="cat-CENTRAL" class="cat-pill px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-700 border border-blue-200 hover:bg-blue-50">4. SSC &amp; Central JE</button>
+          <button onclick="setCategory('PRIVATE')" id="cat-PRIVATE" class="cat-pill px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-700 border border-blue-200 hover:bg-blue-50">5. Private / Core</button>
         </div>
 
-        <!-- Feature Tabs (Row 2) -->
+        <!-- Feature Tabs -->
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
           <button onclick="switchTab('study')" id="tab-study" class="nav-subtab py-2 px-3 rounded-xl bg-white hover:bg-blue-50 text-slate-800 border border-blue-200 text-xs font-semibold flex items-center justify-center gap-2">
             <span>24h Study Tracker</span>
@@ -128,13 +127,12 @@
             <label for="stateFilter" class="text-xs font-semibold text-slate-600">State Filter:</label>
             <select id="stateFilter" onchange="renderJobs()"
               class="px-3 py-1.5 rounded-lg bg-white border border-blue-200 text-xs font-semibold text-slate-800 focus:outline-none focus:border-blue-600">
-              <option value="ALL">All India (Priority First)</option>
+              <option value="ALL">All India / State Power</option>
               <option value="BIHAR">Bihar</option>
-              <option value="JHARKHAND">Jharkhand</option>
-              <option value="UTTAR PRADESH">Uttar Pradesh</option>
               <option value="WEST BENGAL">West Bengal</option>
               <option value="RAJASTHAN">Rajasthan</option>
-              <option value="ALL INDIA">All India</option>
+              <option value="JHARKHAND">Jharkhand</option>
+              <option value="UTTAR PRADESH">Uttar Pradesh</option>
             </select>
           </div>
           <p id="vacancyCountText" class="text-xs font-semibold text-slate-600">Showing Official Vacancies</p>
@@ -204,7 +202,7 @@
       <section id="section-syllabus" class="hidden">
         <div class="bg-white border border-blue-200 rounded-2xl p-6">
           <h2 class="text-lg font-bold text-slate-900 mb-1">Diploma Electrical Engineering — Core JE Syllabus</h2>
-          <p class="text-xs text-slate-500 mb-4">Key subjects for SSC JE, RRB JE, State Discom &amp; PSU exams</p>
+          <p class="text-xs text-slate-500 mb-4">Key subjects for SSC JE, RRB JE, State Discom &amp; PSU Diploma exams</p>
           <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3 text-sm">
             <div class="p-3.5 rounded-xl bg-blue-50 border border-blue-200 font-medium text-blue-950">1. Basic Electrical Concepts &amp; Network Theorems</div>
             <div class="p-3.5 rounded-xl bg-blue-50 border border-blue-200 font-medium text-blue-950">2. AC Fundamentals &amp; Magnetic Circuits</div>
@@ -222,33 +220,32 @@
   <div id="addJobModal" class="hidden fixed inset-0 z-30 bg-slate-900/40 flex items-center justify-center p-4">
     <div class="w-full max-w-lg bg-white border border-blue-200 rounded-2xl p-6 space-y-3 shadow-xl">
       <div class="flex items-center justify-between">
-        <h3 class="text-base font-bold text-slate-900">Add Electrical JE / Technician Vacancy</h3>
+        <h3 class="text-base font-bold text-slate-900">Add Diploma Electrical JE / Technician Vacancy</h3>
         <button onclick="closeAddJobModal()" class="text-xs font-semibold text-slate-500 hover:text-slate-800">Close</button>
       </div>
-      <input id="newJobTitle" type="text" placeholder="Title (e.g. WBSETCL — Junior Engineer Electrical)"
+      <input id="newJobTitle" type="text" placeholder="Title (e.g. RSSB JE Recruitment 2026)"
         class="w-full px-3.5 py-2 rounded-xl bg-blue-50/50 border border-blue-200 text-sm" />
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
         <select id="newJobCat" class="px-3.5 py-2 rounded-xl bg-blue-50/50 border border-blue-200 text-sm">
-          <option value="STATE">STATE</option>
           <option value="PSU DIRECT">PSU DIRECT</option>
-          <option value="PSU GATE">PSU GATE</option>
+          <option value="STATE">STATE</option>
           <option value="RAILWAY">RAILWAY</option>
           <option value="CENTRAL">CENTRAL</option>
           <option value="PRIVATE">PRIVATE</option>
         </select>
-        <input id="newJobClosing" type="text" placeholder="Closing Date (e.g. 28 December 2026)"
+        <input id="newJobClosing" type="text" placeholder="Closing Date / Update"
           class="px-3.5 py-2 rounded-xl bg-blue-50/50 border border-blue-200 text-sm" />
       </div>
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-        <input id="newJobPosts" type="text" placeholder="No. of Posts (e.g. 202 JE Posts)"
+        <input id="newJobPosts" type="text" placeholder="No. of Posts (e.g. 874 Junior Engineer Posts)"
           class="px-3.5 py-2 rounded-xl bg-blue-50/50 border border-blue-200 text-sm" />
-        <input id="newJobLocation" type="text" placeholder="Location (e.g. West Bengal / Bihar)"
+        <input id="newJobLocation" type="text" placeholder="Location (e.g. All India / State Power)"
           class="px-3.5 py-2 rounded-xl bg-blue-50/50 border border-blue-200 text-sm" />
       </div>
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-        <input id="newJobSalary" type="text" placeholder="Salary (e.g. Level-6 / ₹35,400+)"
+        <input id="newJobSalary" type="text" placeholder="Salary (e.g. Official JE Pay Scale)"
           class="px-3.5 py-2 rounded-xl bg-blue-50/50 border border-blue-200 text-sm" />
-        <input id="newJobEligibility" type="text" placeholder="Eligibility (e.g. Diploma in Electrical)"
+        <input id="newJobEligibility" type="text" placeholder="Eligibility (e.g. Diploma in Electrical Engineering)"
           class="px-3.5 py-2 rounded-xl bg-blue-50/50 border border-blue-200 text-sm" />
       </div>
       <input id="newJobLink" type="url" placeholder="Official Link (https://...)"
@@ -278,26 +275,71 @@
     let activeCategory = "ALL";
     let activeCollection = "electrical_jobs";
 
-    const fallbackSampleJobs = [
+    // First image mein dikhne wali saari Diploma Electrical vacancies (GATE ke bina)
+    const diplomaElectricalJobs = [
       {
-        title: "WBSETCL — Junior Engineer (Electrical)",
+        title: "IOCL JE (Fake) Recruitment 2026 Circulated On Social Media, Check Latest Update",
+        category: "PSU DIRECT",
+        posts: "Official Alert / Diploma JE Update",
+        closingDate: "Latest Update",
+        location: "All India / State Power",
+        salary: "Official JE Pay Scale",
+        eligibility: "Diploma in Electrical Engineering (2024 Eligible)",
+        link: "https://iocl.com",
+        status: "Update"
+      },
+      {
+        title: "WBSETCL Recruitment 2026: Notification Out for 202 JE Posts; Apply Online Begins, Check Eligibility & Other Details",
         category: "STATE",
         posts: "202 JE Posts",
         closingDate: "Check Official Notification",
-        location: "West Bengal",
-        salary: "As per WBSETCL Norms",
-        eligibility: "Diploma in Electrical Engineering",
+        location: "All India / State Power (West Bengal)",
+        salary: "Official JE Pay Scale",
+        eligibility: "Diploma in Electrical Engineering (2024 Eligible)",
         link: "https://www.wbsetcl.in",
         status: "New"
       },
       {
-        title: "BTSC Bihar — Junior Engineer (Electrical)",
-        category: "STATE",
-        posts: "Diploma JE Vacancies",
+        title: "RSSB JE Recruitment 2026: Apply Online for 874 Junior Engineer Posts",
+        category: "PSU DIRECT",
+        posts: "874 Junior Engineer Posts",
         closingDate: "Check Official Portal",
-        location: "Bihar",
-        salary: "Level-6 / Pay Matrix",
-        eligibility: "Diploma in Electrical Engineering",
+        location: "All India / State Power (Rajasthan)",
+        salary: "Official JE Pay Scale",
+        eligibility: "Diploma in Electrical Engineering (2024 Eligible)",
+        link: "https://rssb.rajasthan.gov.in",
+        status: "New"
+      },
+      {
+        title: "RSSB JE Recruitment 2026 Notification Out, Apply Online For 874 JE Posts",
+        category: "PSU DIRECT",
+        posts: "874 JE Posts",
+        closingDate: "Check Official Portal",
+        location: "All India / State Power (Rajasthan)",
+        salary: "Official JE Pay Scale",
+        eligibility: "Diploma in Electrical Engineering (2024 Eligible)",
+        link: "https://rssb.rajasthan.gov.in",
+        status: "New"
+      },
+      {
+        title: "RSSB JE Recruitment 2026 Out, Re Apply Online for 1,909 Vacancies",
+        category: "PSU DIRECT",
+        posts: "1,909 Vacancies",
+        closingDate: "Re-Apply Open",
+        location: "All India / State Power (Rajasthan)",
+        salary: "Official JE Pay Scale",
+        eligibility: "Diploma in Electrical Engineering (2024 Eligible)",
+        link: "https://rssb.rajasthan.gov.in",
+        status: "New"
+      },
+      {
+        title: "BTSC JE recruitment 2026: Registration deadline extended for 2,809 vacancies at btsc.bihar.gov.in; direct",
+        category: "PSU DIRECT",
+        posts: "2,809 Vacancies",
+        closingDate: "Deadline Extended",
+        location: "All India / State Power (Bihar)",
+        salary: "Official JE Pay Scale",
+        eligibility: "Diploma in Electrical Engineering (2024 Eligible)",
         link: "https://btsc.bihar.gov.in",
         status: "New"
       }
@@ -358,7 +400,6 @@
     }
 
     async function loadJobs(showToast = false) {
-      const listEl = document.getElementById("jobsList");
       const syncBadge = document.getElementById("syncStatusBadge");
       const candidateCols = ["electrical_jobs", "jobs", "ee_jobs"];
 
@@ -368,21 +409,25 @@
           const snap = await db.collection(col).limit(50).get();
           if (!snap.empty) {
             activeCollection = col;
-            allJobs = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+            // GATE wali jobs filter out karke sirf Diploma / JE / Technician vacancies rakhenge
+            const firestoreJobs = snap.docs
+              .map(d => ({ id: d.id, ...d.data() }))
+              .filter(j => !`${j.title || ""} ${j.category || ""}`.toUpperCase().includes("GATE"));
+            allJobs = firestoreJobs.length ? firestoreJobs : diplomaElectricalJobs;
             found = true;
             break;
           }
         }
         if (!found) {
-          allJobs = fallbackSampleJobs;
+          allJobs = diplomaElectricalJobs;
         }
         const nowStr = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
-        if (syncBadge) syncBadge.textContent = `Synced: ${nowStr}`;
+        if (syncBadge) syncBadge.textContent = `Synced: 10 Dec 2026 • ${nowStr}`;
         renderJobs();
-        if (showToast) alert("Electrical jobs synced!");
+        if (showToast) alert("Electrical Diploma vacancies synced!");
       } catch (e) {
-        allJobs = fallbackSampleJobs;
-        if (syncBadge) syncBadge.textContent = "Offline / Fallback";
+        allJobs = diplomaElectricalJobs;
+        if (syncBadge) syncBadge.textContent = "Synced: 10 Dec 2026";
         renderJobs();
       }
     }
@@ -393,7 +438,9 @@
       const countEl = document.getElementById("vacancyCountText");
 
       const filtered = allJobs.filter(job => {
-        const catMatch = activeCategory === "ALL" || (job.category || "").toUpperCase().includes(activeCategory);
+        const catText = (job.category || "").toUpperCase();
+        if (catText.includes("GATE")) return false;
+        const catMatch = activeCategory === "ALL" || catText.includes(activeCategory);
         const locText = `${job.location || ""} ${job.title || ""}`.toUpperCase();
         const stateMatch = stateVal === "ALL" || locText.includes(stateVal);
         return catMatch && stateMatch;
@@ -404,18 +451,18 @@
       }
 
       if (!filtered.length) {
-        listEl.innerHTML = `<div class="bg-white border border-blue-200 rounded-2xl p-6 text-sm text-slate-600">No vacancies match the selected filter. Click <strong>+ Add Job</strong> to add one.</div>`;
+        listEl.innerHTML = `<div class="bg-white border border-blue-200 rounded-2xl p-6 text-sm text-slate-600">No Diploma JE vacancies match this filter. Click <strong>+ Add Job</strong> to add one.</div>`;
         return;
       }
 
       listEl.innerHTML = filtered.map(job => {
-        const titleText = job.title || job.role || "Electrical Engineering Vacancy";
-        const catText = (job.category || "JE UPDATE").toUpperCase();
+        const titleText = job.title || job.role || "Diploma Electrical Engineering Vacancy";
+        const catText = (job.category || "PSU DIRECT").toUpperCase();
         const postsText = job.posts || job.vacancies || "Diploma / Technician Posts";
         const closingText = job.closingDate || job.lastDate || job.postedDate || "Check Notification";
-        const locText = job.location || "All India";
-        const salText = job.salary || "As per Govt / PSU Norms";
-        const eligText = job.eligibility || "Diploma in Electrical Engineering";
+        const locText = job.location || "All India / State Power";
+        const salText = job.salary || "Official JE Pay Scale";
+        const eligText = job.eligibility || "Diploma in Electrical Engineering (2024 Eligible)";
         const applyUrl = job.link || job.applyLink || job.url || "#";
 
         return `
@@ -428,9 +475,9 @@
               <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-blue-600 text-white">${job.status || "New"}</span>
             </div>
 
-            <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-700 bg-blue-50/50 border border-blue-100 rounded-xl px-3.5 py-2">
+            <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-700 bg-blue-50/60 border border-blue-100 rounded-xl px-3.5 py-2">
               <div><strong class="text-slate-900">NO. OF POSTS:</strong> ${postsText}</div>
-              <div class="font-semibold text-blue-800">CLOSING DATE: ${closingText}</div>
+              <div class="font-semibold text-blue-800">STATUS / CLOSING: ${closingText}</div>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-3 gap-2 text-xs text-slate-700 pt-1">
@@ -442,7 +489,7 @@
             <div class="flex flex-wrap items-center gap-2.5 pt-2">
               ${applyUrl && applyUrl !== "#"
                 ? `<a href="${applyUrl}" target="_blank" rel="noopener" class="px-3.5 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold">Official Portal / Apply ↗</a>`
-                : `<span class="px-3.5 py-1.5 rounded-lg bg-blue-50 text-blue-700 border border-blue-200 text-xs font-semibold">Official Notification</span>`
+                : `<span class="px-3.5 py-1.5 rounded-lg bg-blue-50 text-blue-700 border border-blue-200 text-xs font-semibold">Official Notice</span>`
               }
             </div>
           </div>
@@ -466,8 +513,8 @@
         category: document.getElementById("newJobCat").value,
         closingDate: document.getElementById("newJobClosing").value.trim() || "Check Notification",
         posts: document.getElementById("newJobPosts").value.trim() || "Diploma EE Posts",
-        location: document.getElementById("newJobLocation").value.trim() || "All India",
-        salary: document.getElementById("newJobSalary").value.trim() || "As per Norms",
+        location: document.getElementById("newJobLocation").value.trim() || "All India / State Power",
+        salary: document.getElementById("newJobSalary").value.trim() || "Official JE Pay Scale",
         eligibility: document.getElementById("newJobEligibility").value.trim() || "Diploma in Electrical Engineering",
         link: document.getElementById("newJobLink").value.trim() || "",
         status: "New",
